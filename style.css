@@ -226,8 +226,10 @@ body[data-theme="light"] #earth-container {
 }
 
 body[data-theme="dark"] #earth-container {
-    opacity: 0.6;
+    opacity: 0.46;
     visibility: visible;
+    transform: translate3d(6vw, 5vh, 0) scale(0.9);
+    transform-origin: 58% 50%;
 }
 
 /* Protect text readability when the solar system is active in light mode */
@@ -318,8 +320,9 @@ body[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.08
 
 .hero-planet-vignette {
     background:
-        radial-gradient(ellipse at 50% 48%, rgba(3, 3, 5, 0.02) 0%, rgba(3, 3, 5, 0.16) 42%, rgba(3, 3, 5, 0.82) 100%),
-        linear-gradient(to bottom, rgba(3, 3, 5, 0.18), transparent 28%, transparent 68%, rgba(3, 3, 5, 0.72));
+        radial-gradient(ellipse at 50% 48%, rgba(3, 3, 5, 0.5) 0%, rgba(3, 3, 5, 0.66) 34%, rgba(3, 3, 5, 0.9) 76%, rgba(3, 3, 5, 0.98) 100%),
+        linear-gradient(to bottom, rgba(3, 3, 5, 0.32), rgba(3, 3, 5, 0.12) 32%, rgba(3, 3, 5, 0.24) 68%, rgba(3, 3, 5, 0.88));
+    mix-blend-mode: normal;
 }
 
 /* Earth Background Styling */
@@ -356,6 +359,7 @@ body[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.08
     font-weight: 800;
     letter-spacing: 0.12em;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .service-cta {
@@ -420,6 +424,14 @@ body[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.08
     
     #earth-container {
         display: none !important; /* Disable 3D on mobile for performance */
+        transform: translate3d(0, 10vh, 0) scale(0.72);
+        opacity: 0.22 !important;
+    }
+
+    .hero-planet-vignette {
+        background:
+            radial-gradient(ellipse at 50% 42%, rgba(3, 3, 5, 0.66) 0%, rgba(3, 3, 5, 0.86) 58%, rgba(3, 3, 5, 0.98) 100%),
+            linear-gradient(to bottom, rgba(3, 3, 5, 0.42), rgba(3, 3, 5, 0.9));
     }
 }
 
@@ -642,6 +654,7 @@ body[data-theme="light"] section::before {
     background: transparent;
     cursor: zoom-in;
     overflow: hidden;
+    aspect-ratio: 4 / 3;
 }
 
 .testimonial-lightbox-trigger:focus-visible {
@@ -653,11 +666,12 @@ body[data-theme="light"] section::before {
     display: block;
     width: 100%;
     background: #ffffff;
-    flex: 0 0 auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
 }
 
 .testimonial-image {
-    max-height: 260px;
     transition: transform 0.35s ease;
 }
 
@@ -690,12 +704,6 @@ body[data-theme="light"] section::before {
 .testimonial-lightbox-trigger:focus-visible .testimonial-zoom-icon {
     opacity: 1;
     transform: translateY(0) scale(1);
-}
-
-@media (min-width: 768px) {
-    .testimonial-image {
-        max-height: 220px;
-    }
 }
 
 body.lightbox-open {
@@ -846,11 +854,32 @@ body.lightbox-open {
 
 .portfolio-card img {
     aspect-ratio: 16 / 10;
+    height: auto;
+    display: block;
+}
+
+.portfolio-card h3 {
+    color: #f8fafc;
+}
+
+.portfolio-card p {
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 #contact .container {
     overflow: hidden;
-    box-shadow: 0 30px 90px -35px rgba(59, 130, 246, 0.75);
+}
+
+.contact-banner {
+    border: 1px solid rgba(125, 211, 252, 0.2);
+    background:
+        radial-gradient(circle at 80% 12%, rgba(34, 211, 238, 0.16), transparent 34%),
+        linear-gradient(135deg, #102a56 0%, #0b1d3d 56%, #073b47 100%);
+    box-shadow: 0 30px 90px -42px rgba(34, 211, 238, 0.58);
 }
 
 .contact-cta {
@@ -1069,19 +1098,6 @@ body[data-theme="light"] .portfolio-card:focus-visible {
         padding-right: 1.5rem !important;
     }
 
-    .fixed.bottom-6.right-6 {
-        right: 1rem;
-        bottom: 1rem;
-    }
-
-    .fixed.bottom-6.right-6 a {
-        width: 3rem;
-        height: 3rem;
-    }
-
-    .fixed.bottom-6.right-6 span {
-        display: none;
-    }
 }
 
 @media (max-width: 380px) {
