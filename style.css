@@ -161,16 +161,20 @@ body[data-theme="light"]::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
 }
 
 #main-nav.scrolled {
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(12px);
+    background-color: rgba(3, 3, 5, 0.82);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
 }
 
 @media (max-width: 768px) {
     #main-nav.scrolled {
-        backdrop-filter: none;
-        background-color: rgba(0, 0, 0, 0.95);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        background-color: rgba(3, 3, 5, 0.9);
     }
 }
 
@@ -312,6 +316,12 @@ body[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.08
     pointer-events: none;
 }
 
+.hero-planet-vignette {
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(3, 3, 5, 0.02) 0%, rgba(3, 3, 5, 0.16) 42%, rgba(3, 3, 5, 0.82) 100%),
+        linear-gradient(to bottom, rgba(3, 3, 5, 0.18), transparent 28%, transparent 68%, rgba(3, 3, 5, 0.72));
+}
+
 /* Earth Background Styling */
 #earth-container {
     pointer-events: none;
@@ -321,6 +331,54 @@ body[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.08
 #earth-container canvas {
     width: 100% !important;
     height: 100% !important;
+}
+
+#earth-container {
+    filter: saturate(1.12) contrast(1.08);
+}
+
+.service-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    transition: all 0.5s;
+}
+
+.service-kicker {
+    margin-bottom: 0.65rem;
+    color: #64748b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+}
+
+.service-cta {
+    position: relative;
+    overflow: hidden;
+}
+
+.service-cta::after {
+    content: "";
+    position: absolute;
+    width: 12rem;
+    height: 12rem;
+    right: -4rem;
+    top: -6rem;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.16);
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.service-cta > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* Optimize performance for elements with heavy animations */
@@ -895,6 +953,10 @@ body[data-theme="light"] .portfolio-card:focus-visible {
         height: 2rem;
     }
 
+    .logo-link .logo-img {
+        max-width: 5rem;
+    }
+
     .logo-link .text-xl {
         font-size: 1.2rem;
     }
@@ -970,6 +1032,21 @@ body[data-theme="light"] .portfolio-card:focus-visible {
 
     .service-card {
         padding: 2rem !important;
+    }
+
+    .service-cta {
+        padding: 1.5rem !important;
+    }
+
+    .quick-contact {
+        right: 1rem;
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+        gap: 0.5rem;
+    }
+
+    .quick-contact a {
+        width: 2.75rem;
+        height: 2.75rem;
     }
 
     #contact .container {

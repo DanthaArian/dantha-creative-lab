@@ -35,14 +35,14 @@
 
     <!-- Loading Screen -->
     <div id="loader" class="fixed inset-0 z-[999] bg-black flex items-center justify-center">
-        <img src="logo putih.png" alt="dCreative Lab Logo" class="h-20 w-auto animate-pulse object-contain rounded-2xl">
+        <img src="./logo%20DC.jpeg" alt="dCreative Lab Logo" class="h-20 w-auto animate-pulse object-cover rounded-lg border border-white/10">
     </div>
 
     <!-- Navbar -->
     <nav class="fixed w-full z-[100] transition-all duration-300 py-3 bg-black/50 backdrop-blur-lg border-b border-white/10" id="main-nav">
         <div class="container mx-auto px-6 py-2 flex justify-between items-center">
             <a href="#home" class="flex items-center gap-2 logo-link group relative z-10" aria-label="Back to homepage">
-                <img src="logo putih.png" alt="dCreative Lab Logo" class="h-8 md:h-9 w-auto object-contain logo-img rounded-lg transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+                <img src="./logo%20DC.jpeg" alt="dCreative Lab Logo" class="h-8 md:h-9 w-auto max-w-[9rem] rounded-lg object-cover border border-white/10 logo-img transition-transform duration-300 group-hover:scale-105">
                 <div class="text-lg md:text-2xl font-black tracking-tight">
                     <span class="gradient-text">dCreative</span><span class="logo-dot text-white"> Lab</span>
                 </div>
@@ -98,6 +98,7 @@
                 <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20"></div>
                 <div class="hero-grid absolute -inset-[10%] opacity-[0.03] pointer-events-none"></div>
             </div>
+            <div class="hero-planet-vignette absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
             
             <div class="container mx-auto px-6 text-center z-10 hero-text relative">
                 <h1 class="text-4xl md:text-6xl lg:text-[90px] font-extrabold tracking-tighter mb-6 leading-[1.1] lg:leading-[1] opacity-0 translate-y-10">
@@ -152,32 +153,50 @@
                     <div class="text-slate-500 font-bold tracking-widest uppercase" data-key="services_tag">/ Jasa & Harga</div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- Jasa 1 -->
-                    <div class="service-card reveal-item p-10 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="w-16 h-16 rounded-2xl bg-blue-600/20 flex items-center justify-center mb-8 text-blue-500 text-3xl group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500"><i class="fas fa-palette"></i></div>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_graphic_title">Graphic Design</h3>
-                        <p class="text-slate-400 text-sm mb-6" data-key="service_graphic_desc">Logo, branding, dan aset media sosial profesional.</p>
-                        <div class="text-2xl font-black">Rp 50k<span class="text-sm font-normal text-slate-500" data-key="service_starts_from"> /mulai</span></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
+                        <div class="service-icon bg-blue-600/20 text-blue-500 group-hover:bg-blue-600"><i class="fas fa-palette"></i></div>
+                        <p class="service-kicker" data-key="service_design_kicker">01 / DESAIN</p>
+                        <h3 class="text-xl font-bold mb-2" data-key="service_design_title">Desain</h3>
+                        <p class="text-slate-400 text-sm" data-key="service_design_desc">Identitas visual, konten, dan materi cetak yang terarah</p>
                     </div>
-                    <div class="service-card reveal-item p-10 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="w-16 h-16 rounded-2xl bg-purple-600/20 flex items-center justify-center mb-8 text-purple-500 text-3xl group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-500"><i class="fas fa-video"></i></div>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_video_title">Video Editing</h3>
-                        <p class="text-slate-400 text-sm mb-6" data-key="service_video_desc">Cinematic edit, Reels, dan video promosi premium.</p>
-                        <div class="text-2xl font-black">Rp 100k<span class="text-sm font-normal text-slate-500" data-key="service_starts_from"> /mulai</span></div>
+                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
+                        <div class="service-icon bg-cyan-600/20 text-cyan-500 group-hover:bg-cyan-600"><i class="fas fa-laptop-code"></i></div>
+                        <p class="service-kicker" data-key="service_web_kicker">02 / WEB DEVELOPMENT</p>
+                        <h3 class="text-xl font-bold mb-2" data-key="service_web_title">Web Development</h3>
+                        <p class="text-slate-400 text-sm" data-key="service_web_desc">Website responsif, cepat, dan fungsional</p>
                     </div>
-                    <div class="service-card reveal-item p-10 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="w-16 h-16 rounded-2xl bg-cyan-600/20 flex items-center justify-center mb-8 text-cyan-500 text-3xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition-all duration-500"><i class="fas fa-laptop-code"></i></div>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_simple_web_title">Simple Website</h3>
-                        <p class="text-slate-400 text-sm mb-6" data-key="service_simple_web_desc">Landing page responsif dan cepat untuk bisnis kecil.</p>
-                        <div class="text-2xl font-black">Rp 600k<span class="text-sm font-normal text-slate-500" data-key="service_starts_from"> /mulai</span></div>
+                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
+                        <div class="service-icon bg-amber-600/20 text-amber-500 group-hover:bg-amber-600"><i class="fas fa-camera"></i></div>
+                        <p class="service-kicker" data-key="service_event_kicker">03 / EVENT MEDIA</p>
+                        <h3 class="text-xl font-bold mb-2" data-key="service_event_title">Event Media</h3>
+                        <p class="text-slate-400 text-sm" data-key="service_event_desc">Dokumentasi dan visual pendukung acara</p>
                     </div>
-                    <div class="service-card reveal-item p-10 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="w-16 h-16 rounded-2xl bg-green-600/20 flex items-center justify-center mb-8 text-green-500 text-3xl group-hover:scale-110 group-hover:bg-green-600 group-hover:text-white transition-all duration-500"><i class="fas fa-rocket"></i></div>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_complex_web_title">Complex Web</h3>
-                        <p class="text-slate-400 text-sm mb-6" data-key="service_complex_web_desc">E-commerce & sistem web kustom skala besar.</p>
-                        <div class="text-2xl font-black">Rp 2 Juta<span class="text-sm font-normal text-slate-500" data-key="service_starts_from"> /mulai</span></div>
+                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
+                        <div class="service-icon bg-purple-600/20 text-purple-500 group-hover:bg-purple-600"><i class="fas fa-video"></i></div>
+                        <p class="service-kicker" data-key="service_video_kicker">04 / EDITING VIDEO</p>
+                        <h3 class="text-xl font-bold mb-2" data-key="service_video_title">Editing Video</h3>
+                        <p class="text-slate-400 text-sm" data-key="service_video_desc">Potongan rapi, ritme pas, dan siap tayang</p>
                     </div>
+                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
+                        <div class="service-icon bg-pink-600/20 text-pink-500 group-hover:bg-pink-600"><i class="fas fa-hashtag"></i></div>
+                        <p class="service-kicker" data-key="service_social_kicker">05 / SOSIAL MEDIA MANAGEMENT</p>
+                        <h3 class="text-xl font-bold mb-2" data-key="service_social_title">Sosial Media Management</h3>
+                        <p class="text-slate-400 text-sm" data-key="service_social_desc">Perencanaan konten dan pengelolaan akun konsisten</p>
+                    </div>
+                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
+                        <div class="service-icon bg-green-600/20 text-green-500 group-hover:bg-green-600"><i class="fas fa-file-lines"></i></div>
+                        <p class="service-kicker" data-key="service_docs_kicker">06 / BUAT CV, DOKUMEN & MAKALAH</p>
+                        <h3 class="text-xl font-bold mb-2" data-key="service_docs_title">Buat CV/Dokumen/Makalah dll</h3>
+                        <p class="text-slate-400 text-sm" data-key="service_docs_desc">Penyusunan dan perapian dokumen akademik maupun profesional</p>
+                    </div>
+                </div>
+                <div class="service-cta mt-8 rounded-2xl border border-blue-400/20 bg-blue-500/[0.08] p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-2" data-key="service_cta_title">Kebutuhan di luar daftar?</h3>
+                        <p class="text-slate-400" data-key="service_cta_desc">Diskusikan kebutuhan khusus atau proyekmu langsung lewat Gmail.</p>
+                    </div>
+                    <a href="mailto:danthacreativelab@gmail.com?subject=Diskusi%20Proyek%20dCreative%20Lab" class="btn-primary-sm whitespace-nowrap" data-key="service_cta_button">Diskusi via Gmail</a>
                 </div>
             </div>
         </section>
@@ -313,7 +332,7 @@
     </div>
 
     <!-- Quick Contact Floating Buttons -->
-    <div class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
+    <div class="quick-contact fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
         <a href="https://instagram.com/dcreativelab.id" target="_blank" rel="noopener noreferrer" aria-label="Open Dantha Creative Instagram" class="w-14 h-14 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform group relative">
             <i class="fab fa-instagram text-2xl text-white" aria-hidden="true"></i>
             <span class="absolute right-16 bg-white text-black text-xs font-bold py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">@dcreativelab.id</span>
@@ -376,11 +395,13 @@
                 trust_price: "Harga Transparan", trust_process: "Proses Cepat", trust_support: "Support Friendly",
                 services_intro: "<h2 class='text-5xl font-bold mb-6'>Our Creative <span class='text-blue-600'>Power.</span></h2><p class='text-slate-400 opacity-90'>Kami menawarkan eksekusi teknis terbaik untuk memastikan brand Anda tampil menonjol di dunia digital.</p>",
                 services_tag: "/ Jasa & Harga",
-                service_graphic_title: "Graphic Design", service_graphic_desc: "Logo, branding, dan aset media sosial profesional.",
-                service_video_title: "Video Editing", service_video_desc: "Cinematic edit, Reels, dan video promosi premium.",
-                service_simple_web_title: "Simple Website", service_simple_web_desc: "Landing page responsif dan cepat untuk bisnis kecil.",
-                service_complex_web_title: "Complex Web", service_complex_web_desc: "E-commerce & sistem web kustom skala besar.",
-                service_starts_from: " /mulai",
+                service_design_kicker: "01 / DESAIN", service_design_title: "Desain", service_design_desc: "Identitas visual, konten, dan materi cetak yang terarah",
+                service_web_kicker: "02 / WEB DEVELOPMENT", service_web_title: "Web Development", service_web_desc: "Website responsif, cepat, dan fungsional",
+                service_event_kicker: "03 / EVENT MEDIA", service_event_title: "Event Media", service_event_desc: "Dokumentasi dan visual pendukung acara",
+                service_video_kicker: "04 / EDITING VIDEO", service_video_title: "Editing Video", service_video_desc: "Potongan rapi, ritme pas, dan siap tayang",
+                service_social_kicker: "05 / SOSIAL MEDIA MANAGEMENT", service_social_title: "Sosial Media Management", service_social_desc: "Perencanaan konten dan pengelolaan akun konsisten",
+                service_docs_kicker: "06 / BUAT CV, DOKUMEN & MAKALAH", service_docs_title: "Buat CV/Dokumen/Makalah dll", service_docs_desc: "Penyusunan dan perapian dokumen akademik maupun profesional",
+                service_cta_title: "Kebutuhan di luar daftar?", service_cta_desc: "Diskusikan kebutuhan khusus atau proyekmu langsung lewat Gmail.", service_cta_button: "Diskusi via Gmail",
                 testimonials_tag: "/ Apa Kata Mereka",
                 testimonials_title: "Bukti dari <span class='text-blue-600'>Chat Asli.</span>",
                 testimonials_intro: "Screenshot asli dari obrolan klien setelah file selesai dikirim. Simple, jujur, dan kerasa real-nya.",
@@ -407,11 +428,13 @@
                 trust_price: "Transparent Price", trust_process: "Fast Process", trust_support: "Friendly Support",
                 services_intro: "<h2 class='text-5xl font-bold mb-6'>Our Creative <span class='text-blue-600'>Power.</span></h2><p class='text-slate-400 opacity-90'>We offer the best technical execution to ensure your brand stands out digitally.</p>",
                 services_tag: "/ Services & Price",
-                service_graphic_title: "Graphic Design", service_graphic_desc: "Professional logo, branding, and social media assets.",
-                service_video_title: "Video Editing", service_video_desc: "Cinematic edits, Reels, and premium promotional videos.",
-                service_simple_web_title: "Simple Website", service_simple_web_desc: "Responsive and fast landing pages for small businesses.",
-                service_complex_web_title: "Complex Web", service_complex_web_desc: "E-commerce & large-scale custom web systems.",
-                service_starts_from: " /starts",
+                service_design_kicker: "01 / DESIGN", service_design_title: "Design", service_design_desc: "Focused visual identity, content, and print materials",
+                service_web_kicker: "02 / WEB DEVELOPMENT", service_web_title: "Web Development", service_web_desc: "Responsive, fast, and functional websites",
+                service_event_kicker: "03 / EVENT MEDIA", service_event_title: "Event Media", service_event_desc: "Documentation and supporting visuals for events",
+                service_video_kicker: "04 / VIDEO EDITING", service_video_title: "Video Editing", service_video_desc: "Clean cuts, the right rhythm, and ready to publish",
+                service_social_kicker: "05 / SOCIAL MEDIA MANAGEMENT", service_social_title: "Social Media Management", service_social_desc: "Consistent content planning and account management",
+                service_docs_kicker: "06 / CV, DOCUMENTS & PAPERS", service_docs_title: "CV/Documents/Papers etc.", service_docs_desc: "Polished academic and professional documents",
+                service_cta_title: "Need something outside the list?", service_cta_desc: "Discuss a custom need or project directly via Gmail.", service_cta_button: "Discuss via Gmail",
                 testimonials_tag: "/ What They Say",
                 testimonials_title: "Proof from <span class='text-blue-600'>Real Chats.</span>",
                 testimonials_intro: "Original chat screenshots from clients after the files were delivered. Simple, honest, and it feels real.",
@@ -434,6 +457,7 @@
         }
 
         function setLanguage(lang) {
+            document.documentElement.setAttribute('lang', lang);
             document.body.setAttribute('data-lang', lang);
             document.getElementById('lang-toggle').textContent = lang.toUpperCase();
             document.getElementById('lang-toggle-mobile').textContent = lang.toUpperCase();
@@ -488,11 +512,6 @@
                 icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
             });
 
-            // Update Logo Image based on theme
-            const logoImg = document.querySelector('.logo-img');
-            if (logoImg) {
-                logoImg.src = theme === 'light' ? 'logo hitam.png' : 'logo putih.png';
-            }
         }
 
         // Event Listeners
@@ -995,19 +1014,36 @@
                 // Earth
                 const earthGeo = new THREE.SphereGeometry(1.5, 128, 128); // Segmen lebih tinggi agar sangat halus
                 const earthTex = setTextureQuality(textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'));
-                const earthMat = new THREE.MeshPhongMaterial({ 
+                const earthMat = new THREE.MeshStandardMaterial({
                     map: earthTex, 
                     bumpMap: earthTex,
                     bumpScale: 0.05,
-                    shininess: 20, 
+                    roughness: 0.8,
+                    metalness: 0.02,
                     color: 0xffffff 
                 });
                 const earth = new THREE.Mesh(earthGeo, earthMat);
+
+                // Subtle atmospheric rim keeps the textured Earth dimensional without competing with the hero copy.
+                const atmosphere = new THREE.Mesh(
+                    new THREE.SphereGeometry(1.56, 96, 96),
+                    new THREE.ShaderMaterial({
+                        uniforms: { glowColor: { value: new THREE.Color(0x5ecbff) } },
+                        vertexShader: `varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+                        fragmentShader: `uniform vec3 glowColor; varying vec3 vNormal; void main() { float rim = pow(1.0 - max(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0), 2.6); gl_FragColor = vec4(glowColor, rim * 0.18); }`,
+                        blending: THREE.AdditiveBlending,
+                        side: THREE.BackSide,
+                        transparent: true,
+                        depthWrite: false
+                    })
+                );
                 
                 // Earth Pivot (for Orbit)
                 solarEarthPivot = new THREE.Group();
                 solarEarthPivot.add(earth);
+                solarEarthPivot.add(atmosphere);
                 earth.position.x = 20; 
+                atmosphere.position.x = 20;
                 solarEarthMesh = earth;
                 earthSystemGroup.add(solarEarthPivot);
 
@@ -1076,13 +1112,13 @@
                     const geo = new THREE.SphereGeometry(size, 64, 64); // Tingkatkan segmen untuk semua planet
                     const fallbackTexture = createPlanetTexture(textureKey);
                     const bumpScale = options.bumpScale ?? size * 0.04;
-                    const mat = new THREE.MeshPhongMaterial({ 
+                    const mat = new THREE.MeshStandardMaterial({
                         map: fallbackTexture,
                         bumpMap: fallbackTexture,
                         bumpScale,
                         color: 0xffffff,
-                        shininess: options.shininess ?? 12,
-                        specular: options.specular ?? 0x111111
+                        roughness: options.roughness ?? 0.8,
+                        metalness: 0.02
                     });
                     const mesh = new THREE.Mesh(geo, mat);
                     
