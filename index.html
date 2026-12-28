@@ -41,7 +41,6 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-blue-200 border border-blue-400/35 bg-blue-950/45 hover:bg-blue-800/45 transition-colors" aria-label="Ganti bahasa">ID</button>
                 <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20ingin%20konsultasi%20untuk%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex nav-cta-link">
                     <span data-i18n="nav_consult">Konsultasi</span>
                     <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
@@ -1043,54 +1042,6 @@
             if (e.key === 'Escape') closeLb();
             if (e.key === 'ArrowLeft') showSlide(activeIdx - 1);
             if (e.key === 'ArrowRight') showSlide(activeIdx + 1);
-        });
-
-        // Language Toggle (ID / EN)
-        const i18n = {
-            id: {
-                nav_about: 'Tentang', nav_process: 'Alur Kerja', nav_services: 'Layanan',
-                nav_portfolio: 'Portofolio', nav_pricing: 'Paket', nav_faq: 'FAQ', nav_consult: 'Konsultasi',
-                hero_headline: 'Website, Desain &amp; Konten<br>Untuk Meningkatkan Kepercayaan Klien.',
-                hero_sub: 'Kami bantu UMKM, bisnis, dan personal brand tampil <strong class="text-white">lebih meyakinkan secara digital</strong> — dari konsep rapi sampai siap closing klien.',
-                hero_cta: 'Mulai Kerja Sama Sekarang',
-                hero_micro: 'Konsultasi gratis • Tanpa ribet • Respon cepat via WhatsApp',
-                about_kicker: 'dCreative Lab', about_title: 'Apa itu dCreative Lab?',
-                about_desc: 'dCreative Lab adalah partner kreatif untuk UMKM, personal brand, dan bisnis yang ingin tampil lebih profesional tanpa harus merekrut tim in-house yang mahal. Fokus kami sederhana: hasil rapi, komunikasi enak, dan arah kerja yang membantu bisnismu tumbuh.',
-                process_kicker: 'Alur Kerja',
-                process_title: '5 Tahap Kerja Sama<br>yang Jelas &amp; Terarah',
-                services_title: 'Layanan Lengkap Yang Kamu Dapatkan',
-                services_badge: 'HARGA TRANSPARAN • PROSES CEPAT • HASIL RAPI'
-            },
-            en: {
-                nav_about: 'About', nav_process: 'Process', nav_services: 'Services',
-                nav_portfolio: 'Portfolio', nav_pricing: 'Packages', nav_faq: 'FAQ', nav_consult: 'Consult',
-                hero_headline: 'Websites, Design &amp; Content<br>Built to Win Client Trust.',
-                hero_sub: 'We help MSMEs, businesses, and personal brands look <strong class="text-white">credible and ready to convert</strong> — from sharp concepts to final launch.',
-                hero_cta: 'Start Working Together',
-                hero_micro: 'Free consultation • Simple workflow • Fast WhatsApp reply',
-                about_kicker: 'dCreative Lab', about_title: 'What is dCreative Lab?',
-                about_desc: 'dCreative Lab is a creative partner for MSMEs, personal brands, and businesses that want to look professional without hiring an expensive in-house team. Our focus is simple: clean work, clear communication, and real growth.',
-                process_kicker: 'Workflow',
-                process_title: '5 Clear Steps to<br>Start Working Together',
-                services_title: 'Full Creative Services You Get',
-                services_badge: 'TRANSPARENT PRICING • FAST PROCESS • POLISHED WORK'
-            }
-        };
-
-        const langBtn = document.getElementById('lang-toggle');
-        let currentLang = 'id';
-        langBtn.addEventListener('click', () => {
-            currentLang = currentLang === 'id' ? 'en' : 'id';
-            langBtn.textContent = currentLang.toUpperCase();
-            document.documentElement.lang = currentLang;
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const k = el.dataset.i18n;
-                if (i18n[currentLang][k]) el.textContent = i18n[currentLang][k];
-            });
-            document.querySelectorAll('[data-i18n-html]').forEach(el => {
-                const k = el.dataset.i18nHtml;
-                if (i18n[currentLang][k]) el.innerHTML = i18n[currentLang][k];
-            });
         });
 
         // Scroll Reveal Observer
