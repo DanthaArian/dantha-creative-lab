@@ -3,347 +3,881 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="dCreative Lab membantu UMKM dan personal brand tampil profesional lewat desain, video, dan website yang cepat, simpel, dan ramah di kantong.">
-    <title>dCreative Lab | Digital Creative Agency</title>
-    <link rel="icon" type="image/jpeg" sizes="any" href="./logo%20DC.jpeg?v=2">
-    <link rel="apple-touch-icon" type="image/jpeg" sizes="180x180" href="./logo%20DC.jpeg?v=2">
+    <meta name="description" content="dCreative Lab membantu UMKM, personal brand, dan bisnis tampil profesional lewat website, desain visual, video, dan pengelolaan konten yang siap mengarahkan klien.">
+    <title>dCreative Lab | Partner Kreatif untuk Website, Desain &amp; Konten</title>
+    <link rel="icon" type="image/jpeg" href="./logo%20DC.jpeg?v=2">
+    <link rel="apple-touch-icon" href="./logo%20DC.jpeg?v=2">
+
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Custom CSS -->
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Custom Theme Styles -->
     <link rel="stylesheet" href="style.css">
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <!-- GSAP for Professional Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Three.js for 3D Earth -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 </head>
-<body class="bg-[#030305] text-white overflow-x-hidden font-['Sora'] selection:bg-blue-500/30 transition-colors duration-500" data-theme="dark" data-lang="id">
+<body data-lang="id">
+    <!-- Scroll Progress -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <!-- Subtle Dot Noise -->
+    <div class="noise-overlay" aria-hidden="true"></div>
 
-    <!-- Interactive Cursor Glow -->
-    <div id="cursor-glow" class="fixed w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[150px] pointer-events-none z-[1] transition-opacity duration-500 opacity-0"></div>
-
-    <!-- Cinematic Grain Overlay -->
-    <div class="grain-overlay"></div>
-
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress" id="scroll-progress"></div>
-
-    <!-- Global 3D Universe Container -->
-    <div id="earth-container" class="fixed inset-0 z-[0] pointer-events-none opacity-60 transition-opacity duration-1000"></div>
-    <div id="cosmic-bg" class="fixed inset-0 pointer-events-none z-[1] opacity-0 transition-opacity duration-1000 overflow-hidden"></div>
-
-    <!-- Loading Screen -->
-    <div id="loader" class="fixed inset-0 z-[999] bg-black flex items-center justify-center">
-        <img src="./logo%20DC.jpeg" alt="dCreative Lab Logo" class="h-20 w-auto animate-pulse object-cover rounded-lg border border-white/10">
-    </div>
-
-    <!-- Navbar -->
-    <nav class="fixed w-full z-[100] transition-all duration-300 py-3 bg-black/50 backdrop-blur-lg border-b border-white/10" id="main-nav">
-        <div class="container mx-auto px-6 py-2 flex justify-between items-center">
-            <a href="#home" class="flex items-center gap-2 logo-link group relative z-10" aria-label="Back to homepage">
-                <img src="./logo%20DC.jpeg" alt="dCreative Lab Logo" class="h-8 md:h-9 w-auto max-w-[9rem] rounded-lg object-cover border border-white/10 logo-img transition-transform duration-300 group-hover:scale-105">
-                <div class="text-lg md:text-2xl font-black tracking-tight">
-                    <span class="gradient-text">dCreative</span><span class="logo-dot text-white"> Lab</span>
-                </div>
+    <!-- Minimal Distraction-Free Navbar (PDF Mobile Page 1) -->
+    <header id="main-nav">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-[68px] sm:h-[72px] flex items-center justify-between gap-3">
+            <a href="#home" class="flex items-center gap-2.5 text-white no-underline group shrink-0" aria-label="dCreative Lab Beranda">
+                <img src="./logo%20DC.jpeg" alt="Logo dCreative Lab" class="h-8 w-8 rounded-lg object-cover border border-blue-400/50 shadow-sm group-hover:scale-105 transition-transform">
+                <span class="font-extrabold tracking-tight text-sm sm:text-base leading-none">
+                    dCreative<br><span class="text-blue-300 text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase">Lab</span>
+                </span>
             </a>
-            <div class="hidden md:flex items-center space-x-6 font-medium">
-                <a href="#home" class="nav-link active" data-key="nav_home">Home</a>
-                <a href="#services" class="nav-link" data-key="nav_services">Services</a>
-                <a href="#portfolio" class="nav-link" data-key="nav_portfolio">Portfolio</a>
-                <a href="#contact" class="btn-primary-sm" data-key="nav_get_started">Get Started</a>
-                <div class="flex items-center space-x-2">
-                    <button id="music-toggle" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Toggle music">
-                        <i class="fas fa-volume-mute" aria-hidden="true"></i>
-                    </button>
-                    <button id="theme-toggle" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Toggle theme">
-                        <i class="fas fa-moon" aria-hidden="true"></i>
-                    </button>
-                    <button id="lang-toggle" class="px-3 py-1 rounded-full text-sm font-bold text-slate-400 hover:text-white hover:bg-white/10 transition-colors uppercase" aria-label="Toggle language">ID</button>
-                </div>
-            </div>
-            <!-- Mobile Menu Toggle -->
-            <div class="flex md:hidden items-center space-x-4">
-                <button id="music-toggle-mobile" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400" aria-label="Toggle music">
-                    <i class="fas fa-volume-mute" aria-hidden="true"></i>
-                </button>
-                <button id="lang-toggle-mobile" class="text-xs font-bold text-slate-400 uppercase" aria-label="Toggle language">ID</button>
-                <button id="theme-toggle-mobile" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400" aria-label="Toggle theme">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
-                </button>
-                <button id="menu-toggle" class="text-white text-2xl focus:outline-none" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col space-y-4 text-center">
-            <a href="#home" class="nav-link-mobile" data-key="nav_home">Home</a>
-            <a href="#services" class="nav-link-mobile" data-key="nav_services">Services</a>
-            <a href="#portfolio" class="nav-link-mobile" data-key="nav_portfolio">Portfolio</a>
-            <a href="#contact" class="btn-primary-sm mx-auto" data-key="nav_get_started">Get Started</a>
-        </div>
-    </nav>
 
-    <!-- Smooth Scroll Container -->
-    <div id="smooth-wrapper">
-        <div id="smooth-content">
-        
-        <!-- Hero Section -->
-        <section id="home" data-planet="earth" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20">
-            <!-- Modern Background Elements -->
-            <div class="absolute inset-0 z-0">
-                <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 rounded-full blur-[120px] animate-blob"></div>
-                <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-500/10 rounded-full blur-[120px] animate-blob animation-delay-2000"></div>
-                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20"></div>
-                <div class="hero-grid absolute -inset-[10%] opacity-[0.03] pointer-events-none"></div>
+            <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
+                <a href="#tentang" class="nav-link" data-i18n="nav_about">Tentang</a>
+                <a href="#alur" class="nav-link" data-i18n="nav_process">Alur Kerja</a>
+                <a href="#layanan" class="nav-link" data-i18n="nav_services">Layanan</a>
+                <a href="#portofolio" class="nav-link" data-i18n="nav_portfolio">Portofolio</a>
+                <a href="#paket" class="nav-link" data-i18n="nav_pricing">Paket</a>
+                <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-blue-200 border border-blue-400/35 bg-blue-950/45 hover:bg-blue-800/45 transition-colors" aria-label="Ganti bahasa">ID</button>
+                <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20ingin%20konsultasi%20untuk%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex nav-cta-link">
+                    <span data-i18n="nav_consult">Konsultasi</span>
+                    <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                </a>
+                <button id="menu-toggle" type="button" class="md:hidden w-9 h-9 rounded-lg border border-blue-400/35 bg-blue-950/45 text-white flex items-center justify-center" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <i class="fas fa-bars text-sm" aria-hidden="true"></i>
+                </button>
             </div>
-            <div class="hero-planet-vignette absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
-            
-            <div class="container mx-auto px-6 text-center z-10 hero-text relative">
-                <h1 class="text-4xl md:text-6xl lg:text-[90px] font-extrabold tracking-tighter mb-6 leading-[1.1] lg:leading-[1] opacity-0 translate-y-10">
-                    <span data-key="hero_headline_prefix">Helping Small Brands</span><br>
-                    <span class="gradient-text" id="typing-text">Look Big Online</span>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#040916]/96 backdrop-blur-xl border-b border-blue-500/25 px-5 py-5 space-y-2.5">
+            <a href="#tentang" class="block py-1.5 text-sm font-medium text-slate-200 hover:text-blue-300" data-i18n="nav_about">Tentang</a>
+            <a href="#alur" class="block py-1.5 text-sm font-medium text-slate-200 hover:text-blue-300" data-i18n="nav_process">Alur Kerja</a>
+            <a href="#layanan" class="block py-1.5 text-sm font-medium text-slate-200 hover:text-blue-300" data-i18n="nav_services">Layanan</a>
+            <a href="#portofolio" class="block py-1.5 text-sm font-medium text-slate-200 hover:text-blue-300" data-i18n="nav_portfolio">Portofolio</a>
+            <a href="#paket" class="block py-1.5 text-sm font-medium text-slate-200 hover:text-blue-300" data-i18n="nav_pricing">Paket</a>
+            <a href="#faq" class="block py-1.5 text-sm font-medium text-slate-200 hover:text-blue-300" data-i18n="nav_faq">FAQ</a>
+            <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20ingin%20konsultasi%20untuk%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="btn-glow-brand w-full mt-2 text-xs py-3">
+                <i class="fab fa-whatsapp text-sm" aria-hidden="true"></i>
+                <span data-i18n="hero_cta">Mulai Kerja Sama Sekarang</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             SECTION 1: HERO (PDF Mobile Page 1 inspired layout)
+             ========================================================= -->
+        <section id="home" class="hero-spotlight relative pt-24 sm:pt-36 pb-14 sm:pb-20 px-4 sm:px-8 overflow-hidden">
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <h1 class="text-[28px] sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.16] mb-4 sm:mb-5" data-i18n-html="hero_headline">
+                    Website, Desain &amp; Konten<br>Untuk Meningkatkan Kepercayaan Klien.
                 </h1>
-                <p class="text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto mb-10 opacity-0 translate-y-10 font-medium" data-key="hero_subheadline">
-                    Kami membantu UMKM & personal brand tampil profesional lewat desain, video, dan website — cepat, simpel, dan ramah di kantong.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 opacity-0 translate-y-10">
-                    <a href="https://wa.me/6285609205193?text=Halo%20Dantha%2C%20saya%20mau%20konsultasi%20untuk%20website%2Fdesain." target="_blank" rel="noopener noreferrer" class="btn-primary-lg glow-on-hover w-full sm:w-auto magnetic-button">
-                        <span data-key="hero_cta_consult">Konsultasi Gratis</span>
-                    </a>
-                    <a href="#services" class="btn-outline-lg w-full sm:w-auto magnetic-button">
-                        <span data-key="hero_cta_services">Lihat Layanan</span>
-                    </a>
-                </div>
-                
-                <p class="mt-6 text-slate-500 text-sm font-medium opacity-0 translate-y-10" data-key="hero_microcopy">
-                    Strategi jelas • Eksekusi rapi • Siap tampil
+                <p class="text-[13px] sm:text-base lg:text-lg text-[#cfe0f8] max-w-2xl mx-auto mb-7 sm:mb-10 leading-relaxed" data-i18n-html="hero_sub">
+                    Kami bantu UMKM, bisnis, dan personal brand tampil <strong class="text-white">lebih meyakinkan secara digital</strong> — dari konsep rapi sampai siap closing klien.
                 </p>
 
-                <!-- Trust Indicators -->
-                <div class="trust-badges mt-16 flex flex-wrap justify-center gap-3 opacity-0 translate-y-10">
-                    <span class="px-4 py-2 bg-white/5 rounded-full border border-white/10 text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-widest" data-key="trust_since">
-                        Dipercaya UMKM & personal brand sejak 2026
-                    </span>
-                    <div class="flex gap-3">
-                        <span class="px-4 py-2 bg-blue-500/10 rounded-full border border-blue-500/20 text-[10px] lg:text-xs font-bold text-blue-400" data-key="trust_price">
-                            Harga Transparan
-                        </span>
-                        <span class="px-4 py-2 bg-teal-500/10 rounded-full border border-teal-500/20 text-[10px] lg:text-xs font-bold text-teal-400" data-key="trust_process">
-                            Proses Cepat
-                        </span>
-                        <span class="px-4 py-2 bg-green-500/10 rounded-full border border-green-500/20 text-[10px] lg:text-xs font-bold text-green-400" data-key="trust_support">
-                            Support Friendly
-                        </span>
+                <!-- Central Glowing Showcase Frame -->
+                <div class="hero-showcase max-w-3xl mx-auto text-left mb-7 sm:mb-10">
+                    <div class="hero-showcase-inner">
+                        <!-- Top bar with tabs -->
+                        <div class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 sm:px-6 py-3 border-b border-blue-500/20 bg-black/35">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-300/50"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                <span class="ml-1.5 text-[11px] font-semibold text-blue-200/80 hidden sm:inline">dcreativelab.id</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Preview layanan dCreative Lab">
+                                <button type="button" class="showcase-tab active" data-tab="web" role="tab" aria-selected="true">Web</button>
+                                <button type="button" class="showcase-tab" data-tab="design" role="tab" aria-selected="false">Desain</button>
+                                <button type="button" class="showcase-tab" data-tab="video" role="tab" aria-selected="false">Video &amp; Konten</button>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Preview Area -->
+                        <div id="showcase-panel" class="relative p-4 sm:p-10 flex flex-col-reverse sm:flex-row items-center gap-5 sm:gap-8 justify-between overflow-hidden">
+                            <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-blue-600/30 blur-3xl pointer-events-none"></div>
+                            <div class="relative z-10 max-w-md space-y-3 sm:space-y-4 w-full">
+                                <span id="showcase-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-blue-500/20 border border-blue-400/35 text-blue-200">
+                                    <i class="fas fa-laptop-code" aria-hidden="true"></i> Studio Preview
+                                </span>
+                                <h2 id="showcase-title" class="text-xl sm:text-3xl font-extrabold text-white leading-tight">
+                                    APA ITU DCREATIVE LAB?
+                                </h2>
+                                <p id="showcase-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    Partner kreatif untuk membuat website yang fokus pada konversi, visual brand yang konsisten, serta konten yang siap mendatangkan pertanyaan dari calon klien.
+                                </p>
+                                <div id="showcase-metrics" class="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5">
+                                    <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] sm:text-[11px] font-semibold text-blue-200">Mobile Responsive</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] sm:text-[11px] font-semibold text-blue-200">CTA Terarah</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] sm:text-[11px] font-semibold text-blue-200">Loading Cepat</span>
+                                </div>
+                            </div>
+
+                            <div class="relative z-10 w-full sm:w-[270px] shrink-0">
+                                <a id="showcase-link" href="https://kopi-kita-indol.vercel.app/" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-blue-400/40 shadow-2xl group relative bg-black/50">
+                                    <img id="showcase-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" alt="Preview hasil kerja dCreative Lab" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-between p-3">
+                                        <div>
+                                            <p id="showcase-img-tag" class="text-[10px] font-bold uppercase tracking-widest text-blue-300">Live Website</p>
+                                            <p id="showcase-img-title" class="text-sm font-bold text-white">Kopi Kita</p>
+                                        </div>
+                                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-blue-600/90 border border-blue-300/60 flex items-center justify-center text-white shadow-lg group-hover:bg-blue-500 transition-colors">
+                                            <i class="fas fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Glossy Blue CTA (Full-width on mobile like PDF Mobile Page 1) -->
+                <div class="flex flex-col items-center gap-3">
+                    <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20mau%20mulai%20konsultasi%20proyek." target="_blank" rel="noopener noreferrer" class="btn-glow-brand w-full sm:w-auto sm:min-w-[290px]">
+                        <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
+                        <span data-i18n="hero_cta">Mulai Kerja Sama Sekarang</span>
+                    </a>
+                    <p class="text-[11px] sm:text-xs text-[#b5c6e4]" data-i18n="hero_micro">
+                        Konsultasi gratis • Tanpa ribet • Respon cepat via WhatsApp
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Services Section -->
-        <section id="services" data-planet="moon" class="relative z-20 bg-[#020202] py-20 md:py-32 px-6">
-            <div class="container mx-auto px-6">
-                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-                    <div class="max-w-xl text-center md:text-left reveal-item parallax-text" data-key="services_intro">
-                        <h2 class="text-5xl font-bold mb-6">Our Creative <span class="text-blue-600">Power.</span></h2>
-                        <p class="text-slate-400">Kami menawarkan eksekusi teknis terbaik untuk memastikan brand Anda tampil menonjol di dunia digital.</p>
-                    </div>
-                    <div class="text-slate-400 font-bold tracking-widest uppercase" data-key="services_tag">/ Capabilities</div>
-                </div>
+        <!-- Vertical Connector Line -->
+        <div class="section-divider-line" aria-hidden="true"></div>
 
-                <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-8">
-                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="service-icon bg-blue-600/20 text-blue-500 group-hover:bg-blue-600"><i class="fas fa-palette"></i></div>
-                        <p class="service-kicker" data-key="service_design_kicker">01 / DESAIN</p>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_design_title">Desain</h3>
-                        <p class="text-slate-400 text-sm" data-key="service_design_desc">Identitas visual, konten, dan materi cetak yang terarah</p>
-                    </div>
-                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="service-icon bg-cyan-600/20 text-cyan-500 group-hover:bg-cyan-600"><i class="fas fa-laptop-code"></i></div>
-                        <p class="service-kicker" data-key="service_web_kicker">02 / WEB DEVELOPMENT</p>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_web_title">Web Development</h3>
-                        <p class="text-slate-400 text-sm" data-key="service_web_desc">Website responsif, cepat, dan fungsional</p>
-                    </div>
-                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="service-icon bg-amber-600/20 text-amber-500 group-hover:bg-amber-600"><i class="fas fa-camera"></i></div>
-                        <p class="service-kicker" data-key="service_event_kicker">03 / EVENT MEDIA</p>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_event_title">Event Media</h3>
-                        <p class="text-slate-400 text-sm" data-key="service_event_desc">Dokumentasi dan visual pendukung acara</p>
-                    </div>
-                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="service-icon bg-purple-600/20 text-purple-500 group-hover:bg-purple-600"><i class="fas fa-video"></i></div>
-                        <p class="service-kicker" data-key="service_video_kicker">04 / EDITING VIDEO</p>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_video_title">Editing Video</h3>
-                        <p class="text-slate-400 text-sm" data-key="service_video_desc">Potongan rapi, ritme pas, dan siap tayang</p>
-                    </div>
-                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="service-icon bg-pink-600/20 text-pink-500 group-hover:bg-pink-600"><i class="fas fa-hashtag"></i></div>
-                        <p class="service-kicker" data-key="service_social_kicker">05 / SOSIAL MEDIA MANAGEMENT</p>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_social_title">Sosial Media Management</h3>
-                        <p class="text-slate-400 text-sm" data-key="service_social_desc">Perencanaan konten dan pengelolaan akun konsisten</p>
-                    </div>
-                    <div class="service-card reveal-item p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] transition-all duration-500 group interactive-card">
-                        <div class="service-icon bg-green-600/20 text-green-500 group-hover:bg-green-600"><i class="fas fa-file-lines"></i></div>
-                        <p class="service-kicker" data-key="service_docs_kicker">06 / BUAT CV, DOKUMEN & MAKALAH</p>
-                        <h3 class="text-xl font-bold mb-2" data-key="service_docs_title">Buat CV/Dokumen/Makalah dll</h3>
-                        <p class="text-slate-400 text-sm" data-key="service_docs_desc">Penyusunan dan perapian dokumen akademik maupun profesional</p>
-                    </div>
-                </div>
-                <div class="service-cta mt-8 rounded-2xl border border-blue-400/20 bg-blue-500/[0.08] p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                    <div>
-                        <h3 class="text-2xl md:text-3xl font-bold mb-2" data-key="service_cta_title">Kebutuhan di luar daftar?</h3>
-                        <p class="text-slate-400" data-key="service_cta_desc">Diskusikan kebutuhan khusus atau proyekmu langsung lewat Gmail.</p>
-                    </div>
-                    <a href="mailto:danthacreativelab@gmail.com?subject=Diskusi%20Proyek%20dCreative%20Lab" class="btn-primary-sm whitespace-nowrap" data-key="service_cta_button">Diskusi via Gmail</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Why Choose Us -->
-        <section id="why-us" data-planet="mars" class="py-10 md:py-20 bg-white/5">
-            <div class="container mx-auto px-6">
-                <h2 class="text-center text-3xl font-bold mb-16" data-key="why_us_title">Why dCreative Lab?</h2>
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
-                    <div class="reveal-item">
-                        <i class="fas fa-bolt text-2xl text-yellow-400 mb-4"></i>
-                        <p class="text-sm font-bold" data-key="why_us_fast_response">Fast Response</p>
-                    </div>
-                    <div class="reveal-item">
-                        <i class="fas fa-tags text-2xl text-green-400 mb-4"></i>
-                        <p class="text-sm font-bold" data-key="why_us_affordable">Affordable</p>
-                    </div>
-                    <div class="reveal-item">
-                        <i class="fas fa-gem text-2xl text-blue-400 mb-4"></i>
-                        <p class="text-sm font-bold" data-key="why_us_modern_design">Modern Design</p>
-                    </div>
-                    <div class="reveal-item">
-                        <i class="fas fa-heart text-2xl text-red-400 mb-4"></i>
-                        <p class="text-sm font-bold" data-key="why_us_client_oriented">Client Oriented</p>
-                    </div>
-                    <div class="reveal-item">
-                        <i class="fas fa-clock text-2xl text-purple-400 mb-4"></i>
-                        <p class="text-sm font-bold" data-key="why_us_on_time">On Time</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section id="testimonials" data-planet="neptune" class="relative z-20 py-12 md:py-32 px-6 overflow-hidden">
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/10 to-transparent pointer-events-none"></div>
-            <div class="container mx-auto px-6 relative">
-                <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-16">
-                    <div class="max-w-2xl text-center md:text-left reveal-item parallax-text">
-                        <p class="text-blue-400 text-sm font-bold tracking-[0.3em] uppercase mb-4" data-key="testimonials_tag">/ Apa Kata Mereka</p>
-                        <h2 class="text-4xl md:text-5xl font-bold leading-tight" data-key="testimonials_title">Bukti dari <span class="text-blue-600">Chat Asli.</span></h2>
-                    </div>
-                    <p class="max-w-md text-slate-400 text-center md:text-right reveal-item" data-key="testimonials_intro">
-                        Screenshot asli dari obrolan klien setelah file selesai dikirim. Simple, jujur, dan kerasa real-nya.
+        <!-- =========================================================
+             SECTION 2: APA ITU DCREATIVE LAB?
+             Mobile PDF Page 2: Visual card ON TOP, then 2x2 Pillar grid!
+             Desktop: Left 2 | Center Visual | Right 2
+             ========================================================= -->
+        <section id="tentang" class="relative py-16 sm:py-24 px-4 sm:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16 reveal">
+                    <span class="section-kicker" data-i18n="about_kicker">dCreative Lab</span>
+                    <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-white mb-4 sm:mb-5" data-i18n="about_title">
+                        Apa itu dCreative Lab?
+                    </h2>
+                    <p class="text-[13px] sm:text-base text-[#b2c2de] leading-relaxed" data-i18n="about_desc">
+                        dCreative Lab adalah partner kreatif untuk UMKM, personal brand, dan bisnis yang ingin tampil lebih profesional tanpa harus merekrut tim in-house yang mahal. Fokus kami sederhana: hasil rapi, komunikasi enak, dan arah kerja yang membantu bisnismu tumbuh.
                     </p>
                 </div>
 
-                <div class="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-3 lg:gap-8 items-start overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0">
-                    <article class="testimonial-card reveal-item min-w-[78vw] md:min-w-0 snap-start rounded-2xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="0" aria-label="Buka preview testimoni 1">
-                            <img src="1.png" alt="Screenshot chat testimoni: makasih dekk" loading="lazy" decoding="async" class="testimonial-image w-full aspect-[4/3] object-cover object-top">
-                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
-                        </button>
-                    </article>
-
-                    <article class="testimonial-card reveal-item min-w-[78vw] md:min-w-0 snap-start rounded-2xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="1" aria-label="Buka preview testimoni 2">
-                            <img src="2.png" alt="Screenshot chat testimoni: Oke dek pas" loading="lazy" decoding="async" class="testimonial-image w-full aspect-[4/3] object-cover object-top">
-                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
-                        </button>
-                    </article>
-
-                    <article class="testimonial-card reveal-item min-w-[78vw] md:min-w-0 snap-start rounded-2xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="2" aria-label="Buka preview testimoni 3">
-                            <img src="3.png" alt="Screenshot chat testimoni: Sudah dek dan makasih ya dek" loading="lazy" decoding="async" class="testimonial-image w-full aspect-[4/3] object-cover object-top">
-                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
-                        </button>
-                    </article>
-
-                    <article class="testimonial-card reveal-item min-w-[78vw] md:min-w-0 snap-start rounded-2xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="3" aria-label="Buka preview testimoni 4">
-                            <img src="4.png" alt="Screenshot chat testimoni klien" loading="lazy" decoding="async" class="testimonial-image w-full aspect-[4/3] object-cover object-top">
-                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
-                        </button>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Portfolio Preview -->
-        <section id="portfolio" data-planet="jupiter" class="py-10 md:py-20 px-6">
-            <div class="container mx-auto px-6">
-                <h2 class="text-5xl font-bold mb-16 parallax-text" data-key="portfolio_title">Selected <span class="text-blue-600">Work.</span></h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <a href="https://kopi-kita-indol.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-card group overflow-hidden rounded-xl reveal-item block">
-                        <div class="relative overflow-hidden rounded-2xl">
-                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Preview website Kopi Kita" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover object-center group-hover:scale-110 transition duration-700">
-                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                <span class="px-6 py-2 bg-white text-black font-bold rounded-lg" data-key="portfolio_view_project">View Project</span>
+                <!-- Hub Layout (2x2 below image on Mobile, 3-col on Desktop) -->
+                <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.45fr_1fr] gap-8 lg:gap-6 items-center">
+                    <!-- Center Framed Visual Card (FIRST on Mobile!) -->
+                    <div class="order-first lg:order-2 reveal">
+                        <div class="ac-card p-2.5 sm:p-4 relative">
+                            <div class="rounded-xl overflow-hidden border border-blue-400/35 relative bg-[#071024]">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Kolaborasi tim kreatif dCreative Lab" loading="lazy" class="w-full aspect-[4/3] object-cover opacity-90">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#050a18] via-transparent to-blue-900/20"></div>
+                                <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 bg-[#060d20]/88 backdrop-blur-md border border-blue-400/35 rounded-lg px-3 py-2">
+                                    <div>
+                                        <p class="text-[10px] uppercase tracking-widest font-bold text-blue-300">Creative Partner</p>
+                                        <p class="text-xs sm:text-sm font-bold text-white">Strategi • Visual • Eksekusi</p>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-green-500/15 border border-green-400/35 text-[10px] font-bold text-green-300 uppercase">Siap Mulai</span>
+                                </div>
                             </div>
                         </div>
-                        <h3 class="mt-6 text-2xl font-bold" data-key="portfolio_project_kopi_title">Kopi Kita</h3>
-                        <p class="text-slate-500" data-key="portfolio_project_kopi_tag">Website / 2026</p>
-                    </a>
-                    <a href="https://fit-with-raka.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-card group overflow-hidden rounded-xl reveal-item block">
-                        <div class="relative overflow-hidden rounded-2xl">
-                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Preview website Fit with Raka" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover object-center group-hover:scale-110 transition duration-700">
-                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                <span class="px-6 py-2 bg-white text-black font-bold rounded-lg" data-key="portfolio_view_project">View Project</span>
+                    </div>
+
+                    <!-- 4 Pillars wrapper: 2x2 grid on Mobile, dissolved into 3-col grid on Desktop -->
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-8 lg:contents order-2">
+                        <!-- Left 2 Pillars (contents on mobile so all 4 sit in one 2x2 grid) -->
+                        <div class="contents lg:block lg:order-1 lg:space-y-10 lg:text-right text-center reveal">
+                            <div class="pillar-left">
+                                <div class="pillar-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                                <h3 class="text-[15px] sm:text-lg font-bold text-white mb-1" data-i18n="pillar_1_title">Website Konversi</h3>
+                                <p class="text-xs sm:text-sm text-[#98abc9] leading-relaxed" data-i18n="pillar_1_desc">Website cepat, mobile-friendly, dan mengarahkan pengunjung ke WhatsApp.</p>
+                            </div>
+                            <div class="pillar-left">
+                                <div class="pillar-icon"><i class="fas fa-palette" aria-hidden="true"></i></div>
+                                <h3 class="text-[15px] sm:text-lg font-bold text-white mb-1" data-i18n="pillar_2_title">Desain Visual</h3>
+                                <p class="text-xs sm:text-sm text-[#98abc9] leading-relaxed" data-i18n="pillar_2_desc">Identitas brand, feed IG, poster, dan materi promosi yang kredibel.</p>
                             </div>
                         </div>
-                        <h3 class="mt-6 text-2xl font-bold" data-key="portfolio_project_raka_title">Fit with Raka</h3>
-                        <p class="text-slate-500" data-key="portfolio_project_raka_tag">Website / 2026</p>
-                    </a>
-                </div>
-            </div>
-        </section>
 
-        <!-- Contact Section -->
-        <section id="contact" data-planet="saturn" class="py-10 md:py-32 px-6">
-            <div class="container mx-auto px-6 contact-banner rounded-[2.5rem] p-8 sm:p-10 lg:p-24 text-center relative">
-                <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] contact-bg-pattern"></div>
-                <h2 class="text-4xl md:text-5xl lg:text-7xl font-black mb-10 relative z-10" data-key="contact_headline">LET'S WORK <br>TOGETHER 🚀</h2>
-                <p class="max-w-2xl mx-auto -mt-4 mb-10 text-white/80 text-base md:text-lg font-medium relative z-10" data-key="contact_intro">
-                    Ceritakan kebutuhan brand kamu, kami bantu arahin paket desain, video, atau website yang paling pas.
-                </p>
-                <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-8 relative z-10">
-                    <a href="https://wa.me/6285609205193?text=Halo%20Dantha%2C%20saya%20mau%20konsultasi%20untuk%20website%2Fdesain." target="_blank" rel="noopener noreferrer" class="contact-cta bg-white text-black px-12 py-5 rounded-full font-black text-lg hover:scale-105 transition active:scale-95 shadow-2xl" data-key="contact_whatsapp">Konsultasi via WhatsApp</a>
-                    <div class="text-left">
-                        <p class="text-white/70 text-sm uppercase font-bold tracking-widest" data-key="contact_follow_us">Follow Us</p>
-                        <a href="https://instagram.com/dcreativelab.id" target="_blank" rel="noopener noreferrer" class="text-2xl font-bold">@dcreativelab.id</a>
+                        <!-- Right 2 Pillars -->
+                        <div class="contents lg:block lg:order-3 lg:space-y-10 lg:text-left text-center reveal">
+                            <div class="pillar-right">
+                                <div class="pillar-icon"><i class="fas fa-video" aria-hidden="true"></i></div>
+                                <h3 class="text-[15px] sm:text-lg font-bold text-white mb-1" data-i18n="pillar_3_title">Video &amp; Media</h3>
+                                <p class="text-xs sm:text-sm text-[#98abc9] leading-relaxed" data-i18n="pillar_3_desc">Editing reels, video promo, dan dokumentasi acara siap tayang.</p>
+                            </div>
+                            <div class="pillar-right">
+                                <div class="pillar-icon"><i class="fas fa-file-signature" aria-hidden="true"></i></div>
+                                <h3 class="text-[15px] sm:text-lg font-bold text-white mb-1" data-i18n="pillar_4_title">Dokumen &amp; Konten</h3>
+                                <p class="text-xs sm:text-sm text-[#98abc9] leading-relaxed" data-i18n="pillar_4_desc">Perencanaan konten, CV ATS, proposal bisnis, hingga makalah rapi.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="py-12 border-t border-white/5 text-center text-slate-500 text-sm" data-key="footer_copyright">
-            <p>&copy; 2026 dCreative Lab. ALL RIGHTS RESERVED.</p>
-        </footer>
+        <!-- =========================================================
+             SECTION 3: 5 TAHAP KERJA SAMA (PDF Mobile Pages 3–6)
+             ========================================================= -->
+        <section id="alur" class="section-brand-glow relative py-16 sm:py-28 px-4 sm:px-8 overflow-hidden">
+            <div class="max-w-5xl mx-auto relative z-10">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal">
+                    <span class="section-kicker" data-i18n="process_kicker">Alur Kerja</span>
+                    <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-white" data-i18n-html="process_title">
+                        5 Tahap Kerja Sama<br>yang Jelas &amp; Terarah
+                    </h2>
+                </div>
 
+                <!-- Top Row: 3 Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-5 sm:mb-6">
+                    <article class="ac-card p-4 sm:p-5 reveal">
+                        <div class="phase-visual mb-4 sm:mb-5">
+                            <div class="text-center px-4">
+                                <span class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-200 text-xl"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                                <p class="text-xs font-bold text-blue-200 tracking-wider uppercase">Brief &amp; Tujuan</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-blue-300 mb-1.5">Tahap 1</p>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3.5">Konsultasi &amp; Brief</h3>
+                        <ul class="phase-list">
+                            <li>Pahami target &amp; masalah bisnis</li>
+                            <li>Tentukan scope &amp; prioritas</li>
+                            <li>Rekomendasi solusi sesuai budget</li>
+                        </ul>
+                    </article>
+
+                    <article class="ac-card p-4 sm:p-5 reveal">
+                        <div class="phase-visual mb-4 sm:mb-5">
+                            <div class="text-center px-4">
+                                <span class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-200 text-xl"><i class="fas fa-compass-drafting" aria-hidden="true"></i></span>
+                                <p class="text-xs font-bold text-blue-200 tracking-wider uppercase">Konsep &amp; Estimasi</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-blue-300 mb-1.5">Tahap 2</p>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3.5">Strategi &amp; Arah Visual</h3>
+                        <ul class="phase-list">
+                            <li>Susun struktur halaman / moodboard</li>
+                            <li>Penawaran harga transparan</li>
+                            <li>Timeline pengerjaan jelas</li>
+                        </ul>
+                    </article>
+
+                    <article class="ac-card p-4 sm:p-5 reveal">
+                        <div class="phase-visual mb-4 sm:mb-5">
+                            <div class="text-center px-4">
+                                <span class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-200 text-xl"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+                                <p class="text-xs font-bold text-blue-200 tracking-wider uppercase">Produksi Rapi</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-blue-300 mb-1.5">Tahap 3</p>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3.5">Eksekusi &amp; Produksi</h3>
+                        <ul class="phase-list">
+                            <li>Desain, coding, atau editing video</li>
+                            <li>Update progress berkala</li>
+                            <li>Standar kualitas modern</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Bottom Row: 2 Centered Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-[680px] mx-auto">
+                    <article class="ac-card p-4 sm:p-5 reveal">
+                        <div class="phase-visual mb-4 sm:mb-5">
+                            <div class="text-center px-4">
+                                <span class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-200 text-xl"><i class="fas fa-sliders" aria-hidden="true"></i></span>
+                                <p class="text-xs font-bold text-blue-200 tracking-wider uppercase">Feedback Terbuka</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-blue-300 mb-1.5">Tahap 4</p>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3.5">Review &amp; Revisi</h3>
+                        <ul class="phase-list">
+                            <li>Klien cek preview secara langsung</li>
+                            <li>Revisi terarah sampai pas</li>
+                        </ul>
+                    </article>
+
+                    <article class="ac-card p-4 sm:p-5 reveal">
+                        <div class="phase-visual mb-4 sm:mb-5">
+                            <div class="text-center px-4">
+                                <span class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-200 text-xl"><i class="fas fa-rocket" aria-hidden="true"></i></span>
+                                <p class="text-xs font-bold text-blue-200 tracking-wider uppercase">Siap Digunakan</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-blue-300 mb-1.5">Tahap 5</p>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3.5">Launch &amp; Handover</h3>
+                        <ul class="phase-list">
+                            <li>Deploy website / kirim file final</li>
+                            <li>Aset tersusun rapi via Drive</li>
+                            <li>Support ramah pasca-selesai</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: DETAIL LAYANAN
+             Mobile PDF Pages 6–14: Visual frame ON TOP, Text BELOW!
+             ========================================================= -->
+        <section id="layanan" class="relative py-16 sm:py-24 px-4 sm:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10 sm:mb-12 reveal">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="services_title">
+                        Layanan Lengkap Yang Kamu Dapatkan
+                    </h2>
+                    <p class="value-badge" data-i18n="services_badge">
+                        HARGA TRANSPARAN • PROSES CEPAT • HASIL RAPI
+                    </p>
+                </div>
+
+                <div class="space-y-5 sm:space-y-6">
+                    <!-- Service 1 -->
+                    <article class="ac-card p-5 sm:p-10 reveal">
+                        <div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.9fr] gap-5 sm:gap-8 items-center">
+                            <div class="order-2 md:order-1">
+                                <h3 class="text-xl sm:text-[26px] font-extrabold text-white mb-2">Web Development</h3>
+                                <p class="text-xs font-semibold text-blue-300 mb-3.5 flex items-center gap-2">
+                                    <i class="fas fa-play text-[10px]" aria-hidden="true"></i> Landing Page • Company Profile • Katalog
+                                </p>
+                                <p class="text-sm text-[#bccbe2] leading-relaxed mb-3.5">
+                                    Website profesional yang didesain khusus agar pengunjung betah, paham penawaranmu, dan langsung terdorong klik WhatsApp untuk bekerja sama atau memesan.
+                                </p>
+                                <p class="text-sm text-[#98abc9] leading-relaxed">
+                                    Sudah termasuk tampilan responsif mobile &amp; desktop, kecepatan optimal, struktur SEO dasar, dan integrasi tombol kontak langsung.
+                                </p>
+                            </div>
+                            <div class="module-visual-frame order-1 md:order-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200/80">01 / Website</span>
+                                <div>
+                                    <p class="text-xl font-black text-white leading-tight mb-1">WEB<br><span class="text-blue-300">DEVELOPMENT</span></p>
+                                    <p class="text-[11px] text-blue-200/75">Fokus Konversi &amp; Kecepatan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Service 2 -->
+                    <article class="ac-card p-5 sm:p-10 reveal">
+                        <div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.9fr] gap-5 sm:gap-8 items-center">
+                            <div class="order-2 md:order-1">
+                                <h3 class="text-xl sm:text-[26px] font-extrabold text-white mb-2">Desain Grafis &amp; Branding</h3>
+                                <p class="text-xs font-semibold text-blue-300 mb-3.5 flex items-center gap-2">
+                                    <i class="fas fa-play text-[10px]" aria-hidden="true"></i> Logo • Feed IG • Poster • Materi Cetak
+                                </p>
+                                <p class="text-sm text-[#bccbe2] leading-relaxed mb-3.5">
+                                    Identitas visual yang konsisten membuat brand kecil langsung terlihat setara dengan brand besar. Kami rancang visual yang estetik sekaligus mudah dikenali audiensmu.
+                                </p>
+                                <p class="text-sm text-[#98abc9] leading-relaxed">
+                                    Cocok untuk UMKM, event kampus/komunitas, promo produk, hingga kebutuhan branding personal.
+                                </p>
+                            </div>
+                            <div class="module-visual-frame order-1 md:order-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200/80">02 / Branding</span>
+                                <div>
+                                    <p class="text-xl font-black text-white leading-tight mb-1">VISUAL<br><span class="text-blue-300">IDENTITY</span></p>
+                                    <p class="text-[11px] text-blue-200/75">Konsisten &amp; Berkarakter</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Service 3 -->
+                    <article class="ac-card p-5 sm:p-10 reveal">
+                        <div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.9fr] gap-5 sm:gap-8 items-center">
+                            <div class="order-2 md:order-1">
+                                <h3 class="text-xl sm:text-[26px] font-extrabold text-white mb-2">Editing Video &amp; Event Media</h3>
+                                <p class="text-xs font-semibold text-blue-300 mb-3.5 flex items-center gap-2">
+                                    <i class="fas fa-play text-[10px]" aria-hidden="true"></i> Reels • TikTok • Recap Acara
+                                </p>
+                                <p class="text-sm text-[#bccbe2] leading-relaxed mb-3.5">
+                                    Potongan rapi, ritme pas, subtitle jelas, dan visual pendukung acara agar pesan brand kamu tersampaikan dengan menarik dalam hitungan detik pertama.
+                                </p>
+                                <p class="text-sm text-[#98abc9] leading-relaxed">
+                                    Siap tayang di Instagram Reels, TikTok, YouTube Shorts, maupun dokumentasi kegiatan resmi.
+                                </p>
+                            </div>
+                            <div class="module-visual-frame order-1 md:order-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200/80">03 / Video &amp; Media</span>
+                                <div>
+                                    <p class="text-xl font-black text-white leading-tight mb-1">VIDEO<br><span class="text-blue-300">PRODUCTION</span></p>
+                                    <p class="text-[11px] text-blue-200/75">Siap Tayang &amp; Engaging</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Service 4 -->
+                    <article class="ac-card p-5 sm:p-10 reveal">
+                        <div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.9fr] gap-5 sm:gap-8 items-center">
+                            <div class="order-2 md:order-1">
+                                <h3 class="text-xl sm:text-[26px] font-extrabold text-white mb-2">Social Media Management</h3>
+                                <p class="text-xs font-semibold text-blue-300 mb-3.5 flex items-center gap-2">
+                                    <i class="fas fa-play text-[10px]" aria-hidden="true"></i> Content Plan • Copywriting • Posting
+                                </p>
+                                <p class="text-sm text-[#bccbe2] leading-relaxed mb-3.5">
+                                    Akun aktif dan terarah tanpa kamu harus pusing memikirkan ide konten setiap hari. Kami bantu susun kalender konten, visual, hingga caption yang menjual.
+                                </p>
+                                <p class="text-sm text-[#98abc9] leading-relaxed">
+                                    Ideal untuk bisnis yang ingin menjaga kepercayaan calon pelanggan melalui feed yang konsisten.
+                                </p>
+                            </div>
+                            <div class="module-visual-frame order-1 md:order-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200/80">04 / Social Media</span>
+                                <div>
+                                    <p class="text-xl font-black text-white leading-tight mb-1">CONTENT<br><span class="text-blue-300">MANAGEMENT</span></p>
+                                    <p class="text-[11px] text-blue-200/75">Konsisten &amp; Terjadwal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Service 5 -->
+                    <article class="ac-card p-5 sm:p-10 reveal">
+                        <div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.9fr] gap-5 sm:gap-8 items-center">
+                            <div class="order-2 md:order-1">
+                                <h3 class="text-xl sm:text-[26px] font-extrabold text-white mb-2">CV, Dokumen &amp; Makalah</h3>
+                                <p class="text-xs font-semibold text-blue-300 mb-3.5 flex items-center gap-2">
+                                    <i class="fas fa-play text-[10px]" aria-hidden="true"></i> CV ATS • Proposal • Perapian Dokumen
+                                </p>
+                                <p class="text-sm text-[#bccbe2] leading-relaxed mb-3.5">
+                                    Butuh dokumen akademik maupun profesional yang rapi, terstruktur, dan enak dibaca? Kami bantu tata letak dan penyusunan agar siap dikumpulkan atau dipresentasikan.
+                                </p>
+                                <p class="text-sm text-[#98abc9] leading-relaxed">
+                                    Punya kebutuhan khusus di luar daftar? Langsung diskusikan lewat <a href="mailto:danthabkl2020@gmail.com?subject=Diskusi%20Proyek%20dCreative%20Lab" class="text-blue-300 underline hover:text-blue-200">Gmail kami</a>.
+                                </p>
+                            </div>
+                            <div class="module-visual-frame order-1 md:order-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200/80">05 / Dokumen</span>
+                                <div>
+                                    <p class="text-xl font-black text-white leading-tight mb-1">PRO<br><span class="text-blue-300">DOCUMENTS</span></p>
+                                    <p class="text-[11px] text-blue-200/75">Rapi &amp; Siap Presentasi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: MASIH RAGU? + UPDATE PROGRESS BANNER
+             ========================================================= -->
+        <section class="relative py-14 sm:py-24 px-4 sm:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-10 reveal">
+                    <span class="section-kicker">Mulai Tanpa Bingung</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3.5">
+                        Masih Ragu Harus Mulai dari Mana?
+                    </h2>
+                    <p class="text-[13px] sm:text-base text-[#b2c2de] max-w-xl mx-auto">
+                        Ceritakan kebutuhanmu dalam 2 menit. Kami bantu rekomendasikan solusi yang paling pas untuk target dan budget kamu — tanpa komitmen di awal.
+                    </p>
+                </div>
+
+                <div class="section-divider-line mb-10" aria-hidden="true"></div>
+
+                <!-- Blue Glow Banner -->
+                <div class="brand-banner-panel px-5 sm:px-10 pt-10 pb-8 sm:pt-12 sm:pb-10 reveal">
+                    <h3 class="text-xl sm:text-3xl font-extrabold text-white mb-7 sm:mb-8">
+                        Kerja Lebih Tenang dengan<br>Update Progress Langsung
+                    </h3>
+
+                    <!-- 3 Fanned Progress Cards -->
+                    <div class="fanned-cards flex-col sm:flex-row mb-7 sm:mb-8">
+                        <div class="fanned-card w-full sm:w-[220px] text-left sm:rotate-[-3deg] opacity-90">
+                            <p class="text-[10px] font-bold text-blue-300 uppercase tracking-wider mb-1">Step 01 • Brief</p>
+                            <p class="text-xs font-semibold text-white mb-1.5">Diskusi kebutuhan via WA</p>
+                            <p class="text-[11px] text-slate-400">Estimasi harga &amp; timeline langsung jelas sejak awal.</p>
+                        </div>
+
+                        <div class="fanned-card fanned-card-center w-full sm:w-[260px] text-left">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-extrabold text-blue-200 uppercase tracking-widest">dCreative Lab</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-green-500/20 text-green-300 font-bold">On Progress</span>
+                            </div>
+                            <p class="text-xs font-bold text-white mb-1.5">Preview desain &amp; link live dikirim berkala</p>
+                            <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
+                                Kamu bisa langsung cek hasil pengerjaan dan beri masukan kapan saja sebelum file final dikirim.
+                            </p>
+                            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                                <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-blue-500 to-sky-400"></div>
+                            </div>
+                        </div>
+
+                        <div class="fanned-card w-full sm:w-[220px] text-left sm:rotate-[3deg] opacity-90">
+                            <p class="text-[10px] font-bold text-blue-300 uppercase tracking-wider mb-1">Step 03 • Final</p>
+                            <p class="text-xs font-semibold text-white mb-1.5">Serah terima rapi</p>
+                            <p class="text-[11px] text-slate-400">Link Google Drive &amp; file siap pakai langsung diterima.</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20layanan%20dan%20estimasi." target="_blank" rel="noopener noreferrer" class="btn-glow-brand w-full sm:w-auto">
+                        <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
+                        <span>Konsultasi Gratis via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 6: STUDIO PROFILE (PDF Mobile Pages 16–17)
+             ========================================================= -->
+        <section class="relative py-14 sm:py-24 px-4 sm:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8 sm:mb-10 reveal">
+                    <span class="section-kicker">Studio Profile</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Kenapa Klien Memilih Kami</h2>
+                </div>
+
+                <div class="ac-card p-5 sm:p-10 reveal">
+                    <div class="grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-6 sm:gap-8 items-center">
+                        <div class="rounded-xl overflow-hidden border border-blue-400/35 bg-[#081226]">
+                            <img src="./logo%20DC.jpeg" alt="dCreative Lab" class="w-full aspect-square object-cover max-h-[240px] sm:max-h-[260px] mx-auto">
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h3 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-3.5">dCREATIVE LAB</h3>
+                            <p class="text-[13px] sm:text-base text-[#c2d0e8] leading-relaxed mb-5">
+                                Berawal dari semangat membantu <strong class="text-white">UMKM, mahasiswa, dan personal brand</strong> tampil lebih percaya diri di dunia digital. Kami mengutamakan respons cepat, harga transparan, desain modern, dan ketepatan waktu di setiap proyek.
+                            </p>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-5">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-500/20 border border-blue-400/35 text-blue-200">Fast Response</span>
+                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-500/20 border border-blue-400/35 text-blue-200">Harga Transparan</span>
+                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-500/20 border border-blue-400/35 text-blue-200">On Time</span>
+                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-500/20 border border-blue-400/35 text-blue-200">Client Oriented</span>
+                            </div>
+                            <a href="https://instagram.com/dcreativelab.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600/30 border border-blue-400/45 text-xs font-bold text-white hover:bg-blue-600/50 transition-colors">
+                                <i class="fab fa-instagram" aria-hidden="true"></i> @dcreativelab.id
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 7: PORTOFOLIO / CASE STUDY (PDF Mobile Pages 18–19)
+             ========================================================= -->
+        <section id="portofolio" class="section-brand-glow relative py-16 sm:py-24 px-4 sm:px-8 overflow-hidden">
+            <div class="max-w-4xl mx-auto relative z-10">
+                <div class="text-center mb-10 sm:mb-12 reveal">
+                    <span class="value-badge mb-2">SELECTED WORK</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3">
+                        Proyek Nyata yang Sudah Kami Bangun
+                    </h2>
+                    <p class="text-[13px] sm:text-base text-[#b2c2de] max-w-xl mx-auto">
+                        Klik salah satu karya di bawah untuk melihat langsung tampilan website live yang kami kerjakan.
+                    </p>
+                </div>
+
+                <div class="space-y-5 sm:space-y-6">
+                    <!-- Case Study 1: Kopi Kita -->
+                    <a href="https://kopi-kita-indol.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-card reveal">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Preview Website Kopi Kita" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-35">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#040a1a] via-[#0d1d47]/88 to-blue-900/45"></div>
+                        <div class="relative z-10 p-5 sm:p-10 flex flex-col justify-between min-h-[245px] sm:min-h-[290px]">
+                            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-blue-200/85">
+                                <span>dCreative Lab</span>
+                                <span>Website / F&amp;B</span>
+                            </div>
+                            <div class="my-5 sm:my-6">
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-1.5">Case Study 01</p>
+                                <h3 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                                    KOPI KITA<br><span class="text-blue-300 font-semibold text-xl sm:text-3xl">WEBSITE SHOWCASE</span>
+                                </h3>
+                            </div>
+                            <div class="flex items-end justify-between gap-3 border-t border-white/15 pt-3.5">
+                                <div class="text-[10px] sm:text-[11px] text-slate-300">
+                                    <span class="uppercase tracking-wider text-blue-200 font-bold">2026</span> &nbsp;•&nbsp; Responsive Landing Page
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shrink-0">
+                                    <span>Lihat Proyek</span>
+                                    <span class="case-arrow-btn"><i class="fas fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Case Study 2: Fit with Raka -->
+                    <a href="https://fit-with-raka.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-card reveal">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=80" alt="Preview Website Fit with Raka" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-35">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#040a1a] via-[#0d1d47]/88 to-blue-900/45"></div>
+                        <div class="relative z-10 p-5 sm:p-10 flex flex-col justify-between min-h-[245px] sm:min-h-[290px]">
+                            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-blue-200/85">
+                                <span>dCreative Lab</span>
+                                <span>Website / Personal Brand</span>
+                            </div>
+                            <div class="my-5 sm:my-6">
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-1.5">Case Study 02</p>
+                                <h3 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                                    FIT WITH RAKA<br><span class="text-blue-300 font-semibold text-xl sm:text-3xl">PERSONAL BRANDING SITE</span>
+                                </h3>
+                            </div>
+                            <div class="flex items-end justify-between gap-3 border-t border-white/15 pt-3.5">
+                                <div class="text-[10px] sm:text-[11px] text-slate-300">
+                                    <span class="uppercase tracking-wider text-blue-200 font-bold">2026</span> &nbsp;•&nbsp; Mobile-First Website
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shrink-0">
+                                    <span>Lihat Proyek</span>
+                                    <span class="case-arrow-btn"><i class="fas fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 8: PAKET & OFFER CARD (PDF Mobile Pages 22–23)
+             ========================================================= -->
+        <section id="paket" class="relative py-16 sm:py-28 px-4 sm:px-8">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-8 sm:mb-10 reveal">
+                    <span class="value-pill mb-5"><i class="fas fa-check-circle" aria-hidden="true"></i> Konsultasi &amp; Estimasi Transparan</span>
+                    <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-white">
+                        Mulai Kerja Sama Sekarang
+                    </h2>
+                </div>
+
+                <!-- Main Signature Conversion Card -->
+                <div class="pricing-card-featured p-6 sm:p-11 reveal">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-white/15">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <img src="./logo%20DC.jpeg" alt="dCreative Lab" class="w-8 h-8 rounded-lg object-cover border border-blue-300/45">
+                                <span class="text-sm font-black uppercase tracking-wider text-white">dCreative Lab</span>
+                            </div>
+                            <p class="text-[13px] sm:text-sm text-blue-200/90">Paket Website, Desain, Video &amp; Dokumen</p>
+                        </div>
+                        <div class="sm:text-right">
+                            <p class="text-[11px] font-semibold text-blue-200/75 uppercase tracking-wider mb-0.5">Harga Fleksibel</p>
+                            <p class="text-2xl sm:text-3xl font-black text-white">Sesuai Kebutuhan</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3.5 sm:space-y-4 mb-8 sm:mb-9 text-[13px] sm:text-[15px] text-slate-100">
+                        <li class="flex items-start justify-between gap-4">
+                            <span>Diskusi &amp; arahan konsep agar hasil langsung sesuai tujuan bisnismu.</span>
+                            <span class="pricing-check"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        </li>
+                        <li class="flex items-start justify-between gap-4">
+                            <span>Desain modern, bersih, dan responsif di layar HP maupun desktop.</span>
+                            <span class="pricing-check"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        </li>
+                        <li class="flex items-start justify-between gap-4">
+                            <span>Integrasi tombol WhatsApp &amp; alur CTA yang mengarahkan ke kerja sama.</span>
+                            <span class="pricing-check"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        </li>
+                        <li class="flex items-start justify-between gap-4">
+                            <span>Update progress berkala dan ruang revisi terbuka sampai hasilnya pas.</span>
+                            <span class="pricing-check"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        </li>
+                        <li class="flex items-start justify-between gap-4">
+                            <span>Harga transparan di awal — tanpa biaya tersembunyi.</span>
+                            <span class="pricing-check"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        </li>
+                        <li class="flex items-start justify-between gap-4">
+                            <span>Serah terima file rapi siap pakai melalui Google Drive / deploy live.</span>
+                            <span class="pricing-check"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        </li>
+                        <li class="flex items-start justify-between gap-4">
+                            <span>Support ramah pasca-proyek jika butuh penyesuaian lanjutan.</span>
+                            <span class="pricing-check"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20mau%20mulai%20proyek.%20Boleh%20diskusi%20kebutuhan%20dan%20estimasi%20biayanya%3F" target="_blank" rel="noopener noreferrer" class="btn-glow-brand w-full py-4 text-xs sm:text-sm">
+                        <i class="fab fa-whatsapp text-lg" aria-hidden="true"></i>
+                        <span>Diskusikan Proyek via WhatsApp</span>
+                    </a>
+
+                    <p class="mt-4 text-center text-xs text-blue-200/80">
+                        <a href="mailto:danthabkl2020@gmail.com?subject=Penawaran%20Proyek%20dCreative%20Lab" class="hover:text-white underline transition-colors">
+                            <i class="fas fa-envelope mr-1.5" aria-hidden="true"></i> Atau kirim brief lewat Gmail
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 9: QUOTE CARD (PDF Mobile Page 23 style!)
+             ========================================================= -->
+        <section class="relative py-10 sm:py-16 px-4 sm:px-8">
+            <div class="max-w-3xl mx-auto quote-card-panel px-6 py-14 sm:py-20 text-center reveal">
+                <blockquote class="text-xl sm:text-3xl lg:text-[32px] font-extrabold text-white leading-snug mb-4">
+                    “Tampilan yang Profesional Membangun Kepercayaan Sebelum Kamu Bicara.”
+                </blockquote>
+                <p class="text-[11px] font-bold tracking-[0.26em] uppercase text-blue-300">dCreative Lab</p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 10: TESTIMONI CHAT ASLI
+             Mobile PDF Pages 24–25: 2-Column Grid on Mobile!
+             ========================================================= -->
+        <section id="testimoni" class="section-brand-glow relative py-16 sm:py-28 px-4 sm:px-8 overflow-hidden">
+            <div class="max-w-5xl mx-auto relative z-10">
+                <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-10 reveal">
+                    <span class="section-kicker">Testimoni</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3.5 sm:mb-4">
+                        Gak Percaya? Lihat Sendiri<br>Bukti Chat Asli Klien
+                    </h2>
+                    <p class="text-[13px] sm:text-base text-[#b2c2de] mb-6 sm:mb-7">
+                        Screenshot asli dari obrolan WhatsApp setelah file proyek selesai dikirim. Klik gambar untuk memperbesar.
+                    </p>
+                    <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20sudah%20lihat%20testimoninya%20dan%20tertarik%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="btn-glow-brand w-full sm:w-auto">
+                        <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
+                        <span>Mulai Chat di WhatsApp</span>
+                    </a>
+                </div>
+
+                <p class="text-center text-[11px] sm:text-xs font-extrabold tracking-[0.24em] uppercase text-blue-300 mb-5 sm:mb-6">
+                    Chat Asli Klien Kami
+                </p>
+
+                <!-- 2-column grid on mobile matching PDF Mobile Pages 24–25! -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 reveal">
+                    <article class="testimonial-card">
+                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="0" aria-label="Buka preview testimoni 1">
+                            <img src="1.png" alt="Screenshot chat testimoni klien 1" loading="lazy" decoding="async">
+                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus text-xs"></i></span>
+                        </button>
+                    </article>
+                    <article class="testimonial-card">
+                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="1" aria-label="Buka preview testimoni 2">
+                            <img src="2.png" alt="Screenshot chat testimoni klien 2" loading="lazy" decoding="async">
+                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus text-xs"></i></span>
+                        </button>
+                    </article>
+                    <article class="testimonial-card">
+                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="2" aria-label="Buka preview testimoni 3">
+                            <img src="3.png" alt="Screenshot chat testimoni klien 3" loading="lazy" decoding="async">
+                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus text-xs"></i></span>
+                        </button>
+                    </article>
+                    <article class="testimonial-card">
+                        <button type="button" class="testimonial-lightbox-trigger" data-testimonial-index="3" aria-label="Buka preview testimoni 4">
+                            <img src="4.png" alt="Screenshot chat testimoni klien 4" loading="lazy" decoding="async">
+                            <span class="testimonial-zoom-icon" aria-hidden="true"><i class="fas fa-search-plus text-xs"></i></span>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider-line" aria-hidden="true"></div>
+
+        <!-- =========================================================
+             SECTION 11: FAQ ACCORDION (PDF Mobile Pages 25–26)
+             ========================================================= -->
+        <section id="faq" class="relative py-16 sm:py-28 px-4 sm:px-8">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12 sm:mb-14 reveal">
+                    <span class="section-kicker">FAQ</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Frequently Asked Question</h2>
+                </div>
+
+                <div class="faq-shell px-5 sm:px-10 pb-5 sm:pb-6 reveal">
+                    <div class="faq-brand-tab">
+                        <img src="./logo%20DC.jpeg" alt="dCreative Lab" class="w-6 h-6 rounded object-cover">
+                        <span class="text-xs font-extrabold tracking-wider uppercase text-white">dCreative Lab</span>
+                    </div>
+
+                    <div class="faq-item open">
+                        <button type="button" class="faq-trigger" aria-expanded="true">
+                            <span>Bagaimana cara mulai kerja sama dengan dCreative Lab?</span>
+                            <i class="fas fa-chevron-down faq-icon text-xs" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <p>Cukup klik tombol WhatsApp di halaman ini dan ceritakan singkat kebutuhanmu (website, desain, video, sosmed, atau dokumen). Kami akan bantu arahkan solusi terbaik, estimasi waktu, dan biayanya di awal.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Berapa estimasi biaya pengerjaannya?</span>
+                            <i class="fas fa-chevron-down faq-icon text-xs" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <p>Biaya menyesuaikan jenis layanan dan tingkat kesulitan proyek. Semua harga bersifat transparan dan ramah di kantong untuk UMKM maupun personal brand, tanpa biaya tersembunyi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Saya belum punya konsep lengkap, apakah tetap bisa?</span>
+                            <i class="fas fa-chevron-down faq-icon text-xs" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <p>Sangat bisa. Kamu cukup jelaskan tujuan atau referensi kasar yang disukai, nanti kami bantu merapikan struktur, konsep visual, dan alur kontennya.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Apakah ada revisi jika hasil belum sesuai?</span>
+                            <i class="fas fa-chevron-down faq-icon text-xs" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <p>Ya, ada ruang revisi terarah setelah preview dikirim agar hasil akhirnya benar-benar sesuai dengan ekspektasi dan kebutuhan bisnismu.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Berapa lama waktu pengerjaan sebuah proyek?</span>
+                            <i class="fas fa-chevron-down faq-icon text-xs" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-panel-inner">
+                                <p>Untuk desain/dokumen sederhana biasanya bisa selesai lebih cepat dalam hitungan hari. Untuk website atau editing video yang lebih kompleks, timeline disepakati bersama sejak tahap brief.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 12: GLOWING BLUE FOOTER (PDF Mobile Page 26)
+         ========================================================= -->
+    <footer class="px-3 sm:px-8 pt-6">
+        <div class="max-w-6xl mx-auto footer-glow-card px-5 pt-11 pb-20 sm:py-12 text-center">
+            <div class="inline-flex items-center gap-2.5 mb-5">
+                <img src="./logo%20DC.jpeg" alt="dCreative Lab" class="w-9 h-9 rounded-lg object-cover border border-blue-300/45">
+                <span class="text-lg font-extrabold tracking-tight text-white">dCreative <span class="text-blue-200">Lab</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-blue-100/85 mb-2 leading-relaxed">
+                <a href="https://wa.me/6285609205193" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+62 856-0920-5193</a>
+                <span class="mx-2 opacity-50">|</span>
+                <a href="mailto:danthabkl2020@gmail.com" class="hover:text-white transition-colors">danthabkl2020@gmail.com</a>
+                <span class="mx-2 opacity-50 hidden sm:inline">|</span><br class="sm:hidden">
+                <a href="https://instagram.com/dcreativelab.id" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@dcreativelab.id</a>
+            </p>
+            <p class="text-[11px] text-blue-200/65">Copyright &copy; 2026 dCreative Lab. All rights reserved.</p>
         </div>
-    </div>
+    </footer>
 
-    <!-- Quick Contact Floating Buttons -->
-    <div class="quick-contact fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
-        <a href="https://instagram.com/dcreativelab.id" target="_blank" rel="noopener noreferrer" aria-label="Open Dantha Creative Instagram" class="w-14 h-14 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform group relative">
-            <i class="fab fa-instagram text-2xl text-white" aria-hidden="true"></i>
-            <span class="absolute right-16 bg-white text-black text-xs font-bold py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">@dcreativelab.id</span>
-        </a>
-        <a href="https://wa.me/6285609205193?text=Halo%20Dantha%2C%20saya%20mau%20konsultasi%20untuk%20website%2Fdesain." target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Dantha Creative via WhatsApp" class="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform group relative">
-            <i class="fab fa-whatsapp text-3xl text-white" aria-hidden="true"></i>
-            <span class="absolute right-16 bg-white text-black text-xs font-bold py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">Konsultasi via WhatsApp</span>
-        </a>
-    </div>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285609205193?text=Halo%20dCreative%20Lab%2C%20saya%20mau%20konsultasi%20untuk%20proyek." target="_blank" rel="noopener noreferrer" class="floating-wa-btn" aria-label="Chat via WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
 
     <!-- Testimonial Lightbox -->
     <div id="testimonial-lightbox" class="testimonial-lightbox is-hidden" role="dialog" aria-modal="true" aria-labelledby="testimonial-lightbox-caption" aria-hidden="true">
@@ -352,1179 +886,228 @@
             <button type="button" class="testimonial-lightbox-close" aria-label="Tutup preview testimoni">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
-            <button type="button" class="testimonial-lightbox-nav testimonial-lightbox-prev" aria-label="Foto testimoni sebelumnya">
+            <button type="button" class="testimonial-lightbox-nav testimonial-lightbox-prev" aria-label="Testimoni sebelumnya">
                 <i class="fas fa-chevron-left" aria-hidden="true"></i>
             </button>
             <figure class="testimonial-lightbox-figure">
-                <img id="testimonial-lightbox-image" src="1.png" alt="Screenshot chat testimoni: makasih dekk">
+                <img id="testimonial-lightbox-image" src="1.png" alt="Screenshot chat testimoni klien">
                 <figcaption id="testimonial-lightbox-caption">Testimoni 1 dari 4</figcaption>
             </figure>
-            <button type="button" class="testimonial-lightbox-nav testimonial-lightbox-next" aria-label="Foto testimoni berikutnya">
+            <button type="button" class="testimonial-lightbox-nav testimonial-lightbox-next" aria-label="Testimoni berikutnya">
                 <i class="fas fa-chevron-right" aria-hidden="true"></i>
             </button>
         </div>
     </div>
 
-    <!-- Background Music -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="Timeless (Instrumental) - The Weeknd.mp3" type="audio/mpeg">
-    </audio>
-
     <script>
-        // Register ScrollTrigger when animation dependencies are available.
-        const supportsGsap = Boolean(window.gsap && window.ScrollTrigger);
-        if (supportsGsap) {
-            gsap.registerPlugin(ScrollTrigger);
-        }
-
-        function revealStaticContent() {
-            document.querySelectorAll('.hero-text > *, .reveal-item').forEach(el => {
-                el.style.opacity = '1';
-                el.style.transform = 'none';
-            });
-        }
-
-        const translations = {
-            id: {
-                nav_home: "Beranda", nav_services: "Layanan", nav_portfolio: "Portofolio", nav_get_started: "Mulai Sekarang",
-                hero_headline_prefix: "Membantu Brand Kecil",
-                hero_headline: "Helping Small Brands <br><span class='gradient-text'>Look Big Online</span>",
-                hero_subheadline: "Kami membantu UMKM & personal brand tampil profesional lewat desain, video, dan website — cepat, simpel, dan ramah di kantong.",
-                hero_cta_consult: "Konsultasi Gratis", hero_cta_services: "Lihat Layanan",
-                hero_microcopy: "Strategi jelas • Eksekusi rapi • Siap tampil",
-                typing_words: ["Look Big Online", "Level Up Fast", "Scale Digitally"],
-                trust_since: "Dipercaya UMKM & personal brand sejak 2026",
-                trust_price: "Harga Transparan", trust_process: "Proses Cepat", trust_support: "Support Friendly",
-                services_intro: "<h2 class='text-5xl font-bold mb-6'>Our Creative <span class='text-blue-600'>Power.</span></h2><p class='text-slate-400 opacity-90'>Kami menawarkan eksekusi teknis terbaik untuk memastikan brand Anda tampil menonjol di dunia digital.</p>",
-                services_tag: "/ Kapabilitas",
-                why_us_title: "Why dCreative Lab?",
-                service_design_kicker: "01 / DESAIN", service_design_title: "Desain", service_design_desc: "Identitas visual, konten, dan materi cetak",
-                service_web_kicker: "02 / WEB DEVELOPMENT", service_web_title: "Web Development", service_web_desc: "Website responsif, cepat, fungsional",
-                service_event_kicker: "03 / EVENT MEDIA", service_event_title: "Event Media", service_event_desc: "Dokumentasi & visual pendukung acara",
-                service_video_kicker: "04 / EDITING VIDEO", service_video_title: "Editing Video", service_video_desc: "Potongan rapi, ritme pas, siap tayang",
-                service_social_kicker: "05 / SOSIAL MEDIA MANAGEMENT", service_social_title: "Sosial Media Management", service_social_desc: "Perencanaan konten & pengelolaan akun",
-                service_docs_kicker: "06 / BUAT CV, DOKUMEN & MAKALAH", service_docs_title: "Buat CV/Dokumen/Makalah dll", service_docs_desc: "Dokumen akademik maupun profesional yang rapi",
-                service_cta_title: "Kebutuhan di luar daftar?", service_cta_desc: "Diskusikan kebutuhan khusus atau proyekmu langsung lewat Gmail.", service_cta_button: "Diskusi via Gmail",
-                testimonials_tag: "/ Apa Kata Mereka",
-                testimonials_title: "Bukti dari <span class='text-blue-600'>Chat Asli.</span>",
-                testimonials_intro: "Screenshot asli dari obrolan klien setelah file selesai dikirim. Simple, jujur, dan kerasa real-nya.",
-                portfolio_view_project: "Lihat Proyek",
-                portfolio_title: "Selected <span class='text-blue-600'>Work.</span>",
-                portfolio_project_kopi_title: "Kopi Kita",
-                portfolio_project_kopi_tag: "Website / 2026",
-                portfolio_project_raka_title: "Fit with Raka",
-                portfolio_project_raka_tag: "Website / 2026",
-                contact_headline: "LET'S WORK <br>TOGETHER <span class='rocket-emoji inline-block'>🚀</span>",
-                contact_intro: "Ceritakan kebutuhan brand kamu, kami bantu arahin paket desain, video, atau website yang paling pas.",
-                contact_whatsapp: "Konsultasi via WhatsApp",
-                contact_follow_us: "Ikuti Kami",
-                why_us_fast_response: "Respons Cepat", why_us_affordable: "Terjangkau", why_us_modern_design: "Desain Modern", why_us_client_oriented: "Berorientasi Klien", why_us_on_time: "Tepat Waktu",
-                footer_copyright: "&copy; 2026 dCreative Lab. ALL RIGHTS RESERVED."
-            },
-            en: {
-                nav_home: "Home", nav_services: "Services", nav_portfolio: "Portfolio", nav_get_started: "Get Started",
-                hero_headline_prefix: "Helping Small Brands",
-                hero_headline: "Helping Small Brands <br><span class='gradient-text'>Look Big Online</span>",
-                hero_subheadline: "We help MSMEs & personal brands look professional through design, video, and websites — fast, simple, and affordable.",
-                hero_cta_consult: "Free Consultation", hero_cta_services: "Our Services",
-                hero_microcopy: "Clear strategy • Sharp execution • Ready to stand out",
-                typing_words: ["Look Big Online", "Level Up Fast", "Scale Digitally"],
-                trust_since: "Trusted by MSMEs & personal brands since 2026",
-                trust_price: "Transparent Price", trust_process: "Fast Process", trust_support: "Friendly Support",
-                services_intro: "<h2 class='text-5xl font-bold mb-6'>Our Creative <span class='text-blue-600'>Power.</span></h2><p class='text-slate-400 opacity-90'>We offer the best technical execution to ensure your brand stands out digitally.</p>",
-                services_tag: "/ Capabilities",
-                why_us_title: "Why dCreative Lab?",
-                service_design_kicker: "01 / DESIGN", service_design_title: "Design", service_design_desc: "Visual identity, content, and print materials",
-                service_web_kicker: "02 / WEB DEVELOPMENT", service_web_title: "Web Development", service_web_desc: "Responsive, fast, functional websites",
-                service_event_kicker: "03 / EVENT MEDIA", service_event_title: "Event Media", service_event_desc: "Documentation & supporting event visuals",
-                service_video_kicker: "04 / VIDEO EDITING", service_video_title: "Video Editing", service_video_desc: "Clean cuts, right rhythm, ready to publish",
-                service_social_kicker: "05 / SOCIAL MEDIA MANAGEMENT", service_social_title: "Social Media Management", service_social_desc: "Content planning & consistent account management",
-                service_docs_kicker: "06 / CV, DOCUMENTS & PAPERS", service_docs_title: "CV/Documents/Papers etc.", service_docs_desc: "Polished academic and professional documents",
-                service_cta_title: "Need something outside the list?", service_cta_desc: "Discuss a custom need or project directly via Gmail.", service_cta_button: "Discuss via Gmail",
-                testimonials_tag: "/ What They Say",
-                testimonials_title: "Proof from <span class='text-blue-600'>Real Chats.</span>",
-                testimonials_intro: "Original chat screenshots from clients after the files were delivered. Simple, honest, and it feels real.",
-                portfolio_view_project: "View Project",
-                portfolio_title: "Selected <span class='text-blue-600'>Work.</span>",
-                portfolio_project_kopi_title: "Kopi Kita",
-                portfolio_project_kopi_tag: "Website / 2026",
-                portfolio_project_raka_title: "Fit with Raka",
-                portfolio_project_raka_tag: "Website / 2026",
-                contact_headline: "LET'S WORK <br>TOGETHER <span class='rocket-emoji inline-block'>🚀</span>",
-                contact_intro: "Tell us what your brand needs, and we will help choose the right design, video, or website package.",
-                contact_whatsapp: "Consult via WhatsApp",
-                contact_follow_us: "Follow Us",
-                why_us_fast_response: "Fast Response", why_us_affordable: "Affordable", why_us_modern_design: "Modern Design", why_us_client_oriented: "Client Oriented", why_us_on_time: "On Time",
-                footer_copyright: "&copy; 2026 dCreative Lab. ALL RIGHTS RESERVED."
-            }
+        // Navbar scroll state & progress bar
+        const nav = document.getElementById('main-nav');
+        const progressBar = document.getElementById('scroll-progress');
+        const handleScroll = () => {
+            const scrollTop = window.scrollY;
+            nav.classList.toggle('scrolled', scrollTop > 24);
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = maxScroll > 0 ? `${(scrollTop / maxScroll) * 100}%` : '0%';
         };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
 
-        function initLanguage() {
-            const lang = localStorage.getItem('lang') || 'id';
-            setLanguage(lang);
-        }
-
-        function setLanguage(lang) {
-            document.documentElement.setAttribute('lang', lang);
-            document.body.setAttribute('data-lang', lang);
-            document.getElementById('lang-toggle').textContent = lang.toUpperCase();
-            document.getElementById('lang-toggle-mobile').textContent = lang.toUpperCase();
-            document.querySelectorAll('[data-key]').forEach(el => {
-                const key = el.getAttribute('data-key');
-                if (translations[lang][key]) {
-                    if (key.includes('headline') || key.includes('intro') || key.includes('title') || key.includes('microcopy')) {
-                        el.innerHTML = translations[lang][key];
-                    } else {
-                        el.textContent = translations[lang][key];
-                    }
-                }
-            });
-            localStorage.setItem('lang', lang);
-            startTypingEffect(lang);
-        }
-
-        let typingTimeout;
-        function startTypingEffect(lang) {
-            const words = translations[lang].typing_words;
-            const target = document.getElementById('typing-text');
-            let wordIndex = 0;
-            let charIndex = 0;
-            let isDeleting = false;
-            
-            if (typingTimeout) {
-                clearTimeout(typingTimeout);
-            }
-
-            function type() {
-                const currentWord = words[wordIndex];
-                target.textContent = isDeleting ? currentWord.substring(0, charIndex--) : currentWord.substring(0, charIndex++);
-                
-                let typeSpeed = isDeleting ? 50 : 150;
-                if (!isDeleting && charIndex > currentWord.length) { isDeleting = true; typeSpeed = 2000; }
-                else if (isDeleting && charIndex < 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; typeSpeed = 500; }
-                
-                typingTimeout = setTimeout(type, typeSpeed);
-            }
-            type();
-        }
-
-        function initTheme() {
-            const theme = localStorage.getItem('theme') || 'dark';
-            document.body.setAttribute('data-theme', theme);
-            updateThemeIcon(theme);
-        }
-
-        function updateThemeIcon(theme) {
-            const icons = document.querySelectorAll('#theme-toggle i, #theme-toggle-mobile i');
-            icons.forEach(icon => {
-                icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-            });
-
-        }
-
-        // Event Listeners
-        const handleThemeToggle = () => {
-            const currentTheme = document.body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            document.body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-
-            // Animasi utama berasal dari Three.js Transition
-            if (window.transition3DTheme) {
-                window.transition3DTheme(newTheme);
-            }
-        };
-
-        document.getElementById('theme-toggle').addEventListener('click', handleThemeToggle);
-        document.getElementById('theme-toggle-mobile').addEventListener('click', handleThemeToggle);
-
-        function toggleLang() {
-            const newLang = document.body.getAttribute('data-lang') === 'id' ? 'en' : 'id';
-            setLanguage(newLang);
-        }
-
-        document.getElementById('lang-toggle').addEventListener('click', toggleLang);
-        document.getElementById('lang-toggle-mobile').addEventListener('click', toggleLang);
-
-        // Music Toggle Logic
-        const bgMusic = document.getElementById('bg-music');
-        const musicBtn = document.getElementById('music-toggle');
-        const musicBtnMobile = document.getElementById('music-toggle-mobile');
-
-        function updateMusicIcons(isPlaying) {
-            const iconClass = isPlaying ? 'fas fa-volume-up' : 'fas fa-volume-mute';
-            musicBtn.querySelector('i').className = iconClass;
-            musicBtnMobile.querySelector('i').className = iconClass;
-            if (isPlaying) {
-                musicBtn.classList.add('text-blue-500');
-                musicBtnMobile.classList.add('text-blue-500');
-            } else {
-                musicBtn.classList.remove('text-blue-500');
-                musicBtnMobile.classList.remove('text-blue-500');
-            }
-        }
-
-        function toggleMusic() {
-            if (bgMusic.paused) { bgMusic.play(); updateMusicIcons(true); }
-            else { bgMusic.pause(); updateMusicIcons(false); }
-        }
-
-        musicBtn.addEventListener('click', toggleMusic);
-        musicBtnMobile.addEventListener('click', toggleMusic);
-
-        // Mobile Menu Logic
+        // Mobile menu toggle
         const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
-        const setMobileMenuOpen = (isOpen) => {
-            mobileMenu.classList.toggle('hidden', !isOpen);
-            menuToggle.setAttribute('aria-expanded', String(isOpen));
-            menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-        };
-        menuToggle.addEventListener('click', () => setMobileMenuOpen(mobileMenu.classList.contains('hidden')));
-        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMobileMenuOpen(false)));
-
-        function initTestimonialLightbox() {
-            const lightbox = document.getElementById('testimonial-lightbox');
-            if (!lightbox) return;
-
-            const triggers = Array.from(document.querySelectorAll('.testimonial-lightbox-trigger'));
-            const previewImage = document.getElementById('testimonial-lightbox-image');
-            const caption = document.getElementById('testimonial-lightbox-caption');
-            const closeButton = lightbox.querySelector('.testimonial-lightbox-close');
-            const closeTargets = lightbox.querySelectorAll('.testimonial-lightbox-close, .testimonial-lightbox-backdrop');
-            const prevButton = lightbox.querySelector('.testimonial-lightbox-prev');
-            const nextButton = lightbox.querySelector('.testimonial-lightbox-next');
-            const testimonials = triggers.map(trigger => {
-                const image = trigger.querySelector('img');
-                return {
-                    src: image.getAttribute('src'),
-                    alt: image.getAttribute('alt')
-                };
+        menuToggle.addEventListener('click', () => {
+            const willOpen = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !willOpen);
+            menuToggle.setAttribute('aria-expanded', String(willOpen));
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuToggle.setAttribute('aria-expanded', 'false');
             });
+        });
 
-            let activeIndex = 0;
-            let lastFocusedElement = null;
+        // Hero Showcase Tabs
+        const showcaseData = {
+            web: {
+                badge: '<i class="fas fa-laptop-code" aria-hidden="true"></i> Studio Preview',
+                title: 'APA ITU DCREATIVE LAB?',
+                desc: 'Partner kreatif untuk membuat website yang fokus pada konversi, visual brand yang konsisten, serta konten yang siap mendatangkan pertanyaan dari calon klien.',
+                metrics: ['Mobile Responsive', 'CTA Terarah', 'Loading Cepat'],
+                img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
+                imgTag: 'Live Website',
+                imgTitle: 'Kopi Kita',
+                link: 'https://kopi-kita-indol.vercel.app/'
+            },
+            design: {
+                badge: '<i class="fas fa-palette" aria-hidden="true"></i> Branding &amp; Visual',
+                title: 'TAMPIL LEBIH KREDIBEL',
+                desc: 'Identitas visual, logo, feed Instagram, poster, dan materi promosi yang rapi agar calon klien langsung percaya sejak pandangan pertama.',
+                metrics: ['Logo & Identitas', 'Feed Sosmed', 'Materi Cetak'],
+                img: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=700&q=80',
+                imgTag: 'Brand Identity',
+                imgTitle: 'Visual System',
+                link: '#layanan'
+            },
+            video: {
+                badge: '<i class="fas fa-video" aria-hidden="true"></i> Video &amp; Konten',
+                title: 'SIAP TAYANG &amp; MENJUAL',
+                desc: 'Editing Reels, TikTok, recap acara, hingga manajemen konten agar brand kamu tetap aktif, menarik, dan relevan di mata audiens.',
+                metrics: ['Reels / TikTok', 'Event Recap', 'Content Plan'],
+                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80',
+                imgTag: 'Personal Brand',
+                imgTitle: 'Fit with Raka',
+                link: 'https://fit-with-raka.vercel.app/'
+            }
+        };
 
-            const setActiveTestimonial = (index) => {
-                activeIndex = (index + testimonials.length) % testimonials.length;
-                const testimonial = testimonials[activeIndex];
-                previewImage.setAttribute('src', testimonial.src);
-                previewImage.setAttribute('alt', testimonial.alt);
-                caption.textContent = `Testimoni ${activeIndex + 1} dari ${testimonials.length}`;
-            };
+        const showcaseTabs = document.querySelectorAll('.showcase-tab');
+        showcaseTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const key = tab.dataset.tab;
+                const data = showcaseData[key];
+                if (!data) return;
+                showcaseTabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
 
-            const openLightbox = (index) => {
-                lastFocusedElement = document.activeElement;
-                setActiveTestimonial(index);
+                document.getElementById('showcase-badge').innerHTML = data.badge;
+                document.getElementById('showcase-title').innerHTML = data.title;
+                document.getElementById('showcase-desc').textContent = data.desc;
+                document.getElementById('showcase-img').src = data.img;
+                document.getElementById('showcase-img-tag').textContent = data.imgTag;
+                document.getElementById('showcase-img-title').textContent = data.imgTitle;
+                document.getElementById('showcase-link').href = data.link;
+                document.getElementById('showcase-link').target = data.link.startsWith('http') ? '_blank' : '_self';
+                document.getElementById('showcase-metrics').innerHTML = data.metrics
+                    .map(m => `<span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] sm:text-[11px] font-semibold text-blue-200">${m}</span>`)
+                    .join('');
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(other => {
+                    other.classList.remove('open');
+                    other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // Testimonial Lightbox
+        const lightbox = document.getElementById('testimonial-lightbox');
+        const triggers = Array.from(document.querySelectorAll('.testimonial-lightbox-trigger'));
+        const lbImg = document.getElementById('testimonial-lightbox-image');
+        const lbCap = document.getElementById('testimonial-lightbox-caption');
+        const items = triggers.map(t => {
+            const img = t.querySelector('img');
+            return { src: img.getAttribute('src'), alt: img.getAttribute('alt') };
+        });
+        let activeIdx = 0;
+
+        const showSlide = idx => {
+            activeIdx = (idx + items.length) % items.length;
+            lbImg.src = items[activeIdx].src;
+            lbImg.alt = items[activeIdx].alt;
+            lbCap.textContent = `Testimoni ${activeIdx + 1} dari ${items.length}`;
+        };
+        const closeLb = () => {
+            lightbox.classList.add('is-hidden');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('lightbox-open');
+        };
+        triggers.forEach((t, i) => {
+            t.addEventListener('click', () => {
+                showSlide(i);
                 lightbox.classList.remove('is-hidden');
                 lightbox.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('lightbox-open');
-                closeButton.focus();
-            };
-
-            const closeLightbox = () => {
-                lightbox.classList.add('is-hidden');
-                lightbox.setAttribute('aria-hidden', 'true');
-                document.body.classList.remove('lightbox-open');
-                if (lastFocusedElement) lastFocusedElement.focus();
-            };
-
-            triggers.forEach((trigger, index) => {
-                trigger.addEventListener('click', () => openLightbox(index));
             });
-
-            closeTargets.forEach(target => {
-                target.addEventListener('click', closeLightbox);
-            });
-
-            prevButton.addEventListener('click', () => setActiveTestimonial(activeIndex - 1));
-            nextButton.addEventListener('click', () => setActiveTestimonial(activeIndex + 1));
-
-            document.addEventListener('keydown', (event) => {
-                if (lightbox.classList.contains('is-hidden')) return;
-
-                if (event.key === 'Escape') closeLightbox();
-                if (event.key === 'ArrowLeft') setActiveTestimonial(activeIndex - 1);
-                if (event.key === 'ArrowRight') setActiveTestimonial(activeIndex + 1);
-            });
-        }
-
-        // Loader Animation
-        window.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            initLanguage();
-            initTestimonialLightbox();
-            if (!supportsGsap) {
-                document.getElementById('loader').style.display = 'none';
-                revealStaticContent();
-                return;
-            }
-            gsap.to("#loader", { opacity: 0, duration: 1, delay: 0.5, onComplete: () => {
-                document.getElementById('loader').style.display = 'none';
-                startAnimations();
-            }});
+        });
+        lightbox.querySelector('.testimonial-lightbox-close').addEventListener('click', closeLb);
+        lightbox.querySelector('.testimonial-lightbox-backdrop').addEventListener('click', closeLb);
+        lightbox.querySelector('.testimonial-lightbox-prev').addEventListener('click', () => showSlide(activeIdx - 1));
+        lightbox.querySelector('.testimonial-lightbox-next').addEventListener('click', () => showSlide(activeIdx + 1));
+        document.addEventListener('keydown', e => {
+            if (lightbox.classList.contains('is-hidden')) return;
+            if (e.key === 'Escape') closeLb();
+            if (e.key === 'ArrowLeft') showSlide(activeIdx - 1);
+            if (e.key === 'ArrowRight') showSlide(activeIdx + 1);
         });
 
-        function startAnimations() {
-            // Hero Animations
-            gsap.timeline()
-                .to(".hero-text > *", { opacity: 1, y: 0, duration: 1.2, ease: "power4.out", stagger: 0.2 });
-
-            // Three.js Earth Implementation
-            const initEarth3D = () => {
-                const container = document.getElementById('earth-container');
-                if (!window.THREE) {
-                    container.style.display = 'none';
-                    return;
-                }
-                
-                // Optimasi: Jangan jalankan Three.js jika di mobile/layar kecil
-                if (window.innerWidth < 768) {
-                    container.style.display = 'none';
-                    return;
-                }
-
-                const scene = new THREE.Scene();
-                // FOV diperkecil ke 50 untuk mengurangi distorsi "lonjong" di pinggir layar
-                const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
-                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-                
-                renderer.setSize(container.clientWidth, container.clientHeight);
-                renderer.setPixelRatio(window.devicePixelRatio);
-                container.appendChild(renderer.domElement);
-
-                const solarSystemGroup = new THREE.Group();
-                scene.add(solarSystemGroup);
-
-                // Groups for independent control
-                const sunGroup = new THREE.Group();
-                const earthSystemGroup = new THREE.Group();
-                const otherPlanetsGroup = new THREE.Group();
-                const orbitGroup = new THREE.Group();
-                const starsGroup = new THREE.Group(); // To control star visibility
-                
-                solarSystemGroup.add(sunGroup, earthSystemGroup, otherPlanetsGroup, orbitGroup, starsGroup);
-
-                // Camera Target for smooth transitions
-                const cameraTarget = new THREE.Vector3(0, 0, 0);
-                let focusedPlanetMesh = null; // Planet yang sedang aktif di layar
-                let solarEarthMesh, solarEarthPivot;
-
-                // Helper for World Position
-                function getSolarEarthWorldPosition() {
-                    const pos = new THREE.Vector3();
-                    if (solarEarthMesh) solarEarthMesh.getWorldPosition(pos);
-                    return pos;
-                }
-
-                function setObjectOpacity(obj, opacity) {
-                    obj.traverse(child => {
-                        if (child.isMesh && child.material) {
-                            child.material.transparent = true;
-                            child.material.opacity = opacity;
-                        }
-                    });
-                }
-
-                const textureLoader = new THREE.TextureLoader();
-                textureLoader.setCrossOrigin('anonymous');
-
-                if (THREE.SRGBColorSpace) {
-                    renderer.outputColorSpace = THREE.SRGBColorSpace;
-                }
-
-                const maxTextureAnisotropy = renderer.capabilities.getMaxAnisotropy();
-                const planetTextureBase = 'https://threejs.org/examples/textures/planets/';
-
-                function setTextureQuality(texture) {
-                    texture.anisotropy = maxTextureAnisotropy;
-                    if (THREE.SRGBColorSpace) texture.colorSpace = THREE.SRGBColorSpace;
-                    texture.needsUpdate = true;
-                    return texture;
-                }
-
-                function seededRandom(seed) {
-                    let value = seed;
-                    return () => {
-                        value += 0x6D2B79F5;
-                        let t = value;
-                        t = Math.imul(t ^ (t >>> 15), t | 1);
-                        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-                        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-                    };
-                }
-
-                function drawSoftEllipse(ctx, x, y, radiusX, radiusY, color, alpha, rotation = 0) {
-                    ctx.save();
-                    ctx.translate(x, y);
-                    ctx.rotate(rotation);
-                    ctx.globalAlpha = alpha;
-                    ctx.fillStyle = color;
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, radiusX, radiusY, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                function drawNoise(ctx, width, height, seed, alpha) {
-                    const rand = seededRandom(seed);
-                    const noiseCanvas = document.createElement('canvas');
-                    noiseCanvas.width = width;
-                    noiseCanvas.height = height;
-                    const noiseCtx = noiseCanvas.getContext('2d');
-                    const noise = noiseCtx.createImageData(width, height);
-                    const data = noise.data;
-                    for (let i = 0; i < data.length; i += 4) {
-                        const value = Math.floor(rand() * 255);
-                        data[i] = value;
-                        data[i + 1] = value;
-                        data[i + 2] = value;
-                        data[i + 3] = 255;
-                    }
-                    noiseCtx.putImageData(noise, 0, 0);
-                    ctx.save();
-                    ctx.globalAlpha = alpha;
-                    ctx.globalCompositeOperation = 'overlay';
-                    ctx.drawImage(noiseCanvas, 0, 0);
-                    ctx.restore();
-                }
-
-                function drawWavyBand(ctx, width, y, thickness, color, alpha, phase, amplitude = 8) {
-                    ctx.save();
-                    ctx.globalAlpha = alpha;
-                    ctx.strokeStyle = color;
-                    ctx.lineWidth = thickness;
-                    ctx.beginPath();
-                    for (let x = -20; x <= width + 20; x += 24) {
-                        const waveY = y + Math.sin((x * 0.016) + phase) * amplitude + Math.sin((x * 0.045) + phase) * (amplitude * 0.35);
-                        if (x === -20) ctx.moveTo(x, waveY);
-                        else ctx.lineTo(x, waveY);
-                    }
-                    ctx.stroke();
-                    ctx.restore();
-                }
-
-                function createPlanetTexture(type) {
-                    const canvas = document.createElement('canvas');
-                    const width = 1024;
-                    const height = 512;
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    const rand = seededRandom(type.length * 739);
-
-                    let gradient = ctx.createLinearGradient(0, 0, 0, height);
-
-                    if (type === 'mercury') {
-                        gradient.addColorStop(0, '#b8b0a7');
-                        gradient.addColorStop(0.5, '#6f6b67');
-                        gradient.addColorStop(1, '#343332');
-                        ctx.fillStyle = gradient;
-                        ctx.fillRect(0, 0, width, height);
-                        drawNoise(ctx, width, height, 11, 0.18);
-
-                        for (let i = 0; i < 190; i++) {
-                            const r = 4 + rand() * 22;
-                            const x = rand() * width;
-                            const y = rand() * height;
-                            drawSoftEllipse(ctx, x, y, r, r * (0.65 + rand() * 0.45), '#191919', 0.16 + rand() * 0.16, rand() * Math.PI);
-                            drawSoftEllipse(ctx, x - r * 0.25, y - r * 0.22, r * 0.55, r * 0.25, '#f2eee8', 0.08, rand() * Math.PI);
-                        }
-                    } else if (type === 'venus') {
-                        gradient.addColorStop(0, '#f4d28a');
-                        gradient.addColorStop(0.45, '#c98242');
-                        gradient.addColorStop(1, '#744019');
-                        ctx.fillStyle = gradient;
-                        ctx.fillRect(0, 0, width, height);
-                        for (let y = -20; y < height + 20; y += 14) {
-                            drawWavyBand(ctx, width, y + rand() * 10, 5 + rand() * 7, rand() > 0.5 ? '#fff0bd' : '#7a3f1d', 0.12 + rand() * 0.13, rand() * 10, 13);
-                        }
-                        drawNoise(ctx, width, height, 22, 0.08);
-                    } else if (type === 'mars') {
-                        gradient.addColorStop(0, '#f2a06a');
-                        gradient.addColorStop(0.42, '#b84c2a');
-                        gradient.addColorStop(1, '#552116');
-                        ctx.fillStyle = gradient;
-                        ctx.fillRect(0, 0, width, height);
-                        drawNoise(ctx, width, height, 33, 0.16);
-
-                        for (let i = 0; i < 58; i++) {
-                            drawSoftEllipse(ctx, rand() * width, rand() * height, 28 + rand() * 95, 10 + rand() * 36, rand() > 0.35 ? '#5f1f16' : '#e07a42', 0.16 + rand() * 0.2, rand() * Math.PI);
-                        }
-                        ctx.fillStyle = 'rgba(239, 232, 213, 0.5)';
-                        ctx.fillRect(0, 0, width, 30);
-                        ctx.fillRect(0, height - 26, width, 26);
-                    } else if (type === 'jupiter') {
-                        ctx.fillStyle = '#c99870';
-                        ctx.fillRect(0, 0, width, height);
-                        const bands = ['#efe0c2', '#a96e45', '#d4a26f', '#6d3f2d', '#f8ead0', '#bf7f54'];
-                        let y = 0;
-                        while (y < height) {
-                            const bandHeight = 18 + rand() * 44;
-                            ctx.fillStyle = bands[Math.floor(rand() * bands.length)];
-                            ctx.globalAlpha = 0.72 + rand() * 0.25;
-                            ctx.fillRect(0, y, width, bandHeight);
-                            drawWavyBand(ctx, width, y + bandHeight * 0.5, 7 + rand() * 9, '#fff4d8', 0.14, rand() * 10, 10);
-                            y += bandHeight;
-                        }
-                        ctx.globalAlpha = 1;
-                        drawSoftEllipse(ctx, width * 0.68, height * 0.56, 92, 42, '#9c3e24', 0.78, -0.08);
-                        drawSoftEllipse(ctx, width * 0.68, height * 0.56, 64, 26, '#e39b61', 0.5, -0.08);
-                        drawNoise(ctx, width, height, 44, 0.04);
-                    } else if (type === 'saturn') {
-                        gradient.addColorStop(0, '#f4db9c');
-                        gradient.addColorStop(0.48, '#c3924d');
-                        gradient.addColorStop(1, '#6c4a24');
-                        ctx.fillStyle = gradient;
-                        ctx.fillRect(0, 0, width, height);
-                        for (let y = 18; y < height; y += 18) {
-                            drawWavyBand(ctx, width, y, 4 + rand() * 4, rand() > 0.5 ? '#fff1c2' : '#8b612f', 0.13, rand() * 8, 5);
-                        }
-                        drawNoise(ctx, width, height, 55, 0.05);
-                    } else if (type === 'uranus') {
-                        gradient.addColorStop(0, '#e4fff7');
-                        gradient.addColorStop(0.45, '#8edbd7');
-                        gradient.addColorStop(1, '#3a8aa5');
-                        ctx.fillStyle = gradient;
-                        ctx.fillRect(0, 0, width, height);
-                        for (let y = 30; y < height; y += 28) {
-                            drawWavyBand(ctx, width, y, 4, y % 56 === 0 ? '#ffffff' : '#2e7891', 0.09, rand() * 8, 7);
-                        }
-                        drawNoise(ctx, width, height, 66, 0.035);
-                    } else if (type === 'neptune') {
-                        gradient.addColorStop(0, '#83bcff');
-                        gradient.addColorStop(0.43, '#1f61d5');
-                        gradient.addColorStop(1, '#071b64');
-                        ctx.fillStyle = gradient;
-                        ctx.fillRect(0, 0, width, height);
-                        for (let y = 26; y < height; y += 24) {
-                            drawWavyBand(ctx, width, y, 5 + rand() * 3, rand() > 0.45 ? '#bfe0ff' : '#06145a', 0.12, rand() * 9, 10);
-                        }
-                        drawSoftEllipse(ctx, width * 0.62, height * 0.58, 62, 28, '#041044', 0.72, -0.2);
-                        drawSoftEllipse(ctx, width * 0.35, height * 0.35, 120, 12, '#e5f4ff', 0.18, 0.08);
-                        drawNoise(ctx, width, height, 77, 0.04);
-                    }
-
-                    const texture = new THREE.CanvasTexture(canvas);
-                    texture.wrapS = THREE.RepeatWrapping;
-                    texture.wrapT = THREE.RepeatWrapping;
-                    return setTextureQuality(texture);
-                }
-
-                function createSaturnRingTexture() {
-                    const canvas = document.createElement('canvas');
-                    const width = 1024;
-                    const height = 96;
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    const rand = seededRandom(880);
-
-                    for (let x = 0; x < width; x++) {
-                        const band = Math.sin(x * 0.055) * 0.5 + 0.5;
-                        const alpha = 0.18 + band * 0.42 + rand() * 0.08;
-                        ctx.fillStyle = `rgba(${190 + band * 45}, ${166 + band * 34}, ${117 + band * 28}, ${alpha})`;
-                        ctx.fillRect(x, 0, 1, height);
-                    }
-
-                    const texture = new THREE.CanvasTexture(canvas);
-                    texture.wrapS = THREE.RepeatWrapping;
-                    texture.wrapT = THREE.RepeatWrapping;
-                    return setTextureQuality(texture);
-                }
-
-                function createSunTexture() {
-                    const canvas = document.createElement('canvas');
-                    const width = 1024;
-                    const height = 512;
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    const rand = seededRandom(991);
-                    const gradient = ctx.createLinearGradient(0, 0, 0, height);
-
-                    gradient.addColorStop(0, '#fff7a8');
-                    gradient.addColorStop(0.22, '#ffd15a');
-                    gradient.addColorStop(0.5, '#ff8b22');
-                    gradient.addColorStop(0.78, '#d94710');
-                    gradient.addColorStop(1, '#6d1505');
-                    ctx.fillStyle = gradient;
-                    ctx.fillRect(0, 0, width, height);
-
-                    drawNoise(ctx, width, height, 992, 0.22);
-
-                    for (let y = -20; y < height + 20; y += 18) {
-                        drawWavyBand(ctx, width, y + rand() * 18, 4 + rand() * 9, rand() > 0.45 ? '#fff6b5' : '#a72207', 0.16 + rand() * 0.18, rand() * 12, 18);
-                    }
-
-                    for (let i = 0; i < 420; i++) {
-                        const size = 7 + rand() * 28;
-                        drawSoftEllipse(ctx, rand() * width, rand() * height, size, size * (0.35 + rand() * 0.5), rand() > 0.55 ? '#fff0a0' : '#b52a08', 0.07 + rand() * 0.13, rand() * Math.PI);
-                    }
-
-                    for (let i = 0; i < 18; i++) {
-                        const radiusX = 34 + rand() * 96;
-                        const radiusY = 8 + rand() * 20;
-                        drawSoftEllipse(ctx, rand() * width, rand() * height, radiusX, radiusY, '#4f1006', 0.18 + rand() * 0.22, rand() * Math.PI);
-                        drawSoftEllipse(ctx, rand() * width, rand() * height, radiusX * 0.7, radiusY * 0.45, '#ffe27a', 0.08 + rand() * 0.1, rand() * Math.PI);
-                    }
-
-                    const texture = new THREE.CanvasTexture(canvas);
-                    texture.wrapS = THREE.RepeatWrapping;
-                    texture.wrapT = THREE.RepeatWrapping;
-                    return setTextureQuality(texture);
-                }
-
-                function createSunCoronaTexture() {
-                    const canvas = document.createElement('canvas');
-                    const size = 512;
-                    canvas.width = size;
-                    canvas.height = size;
-                    const ctx = canvas.getContext('2d');
-                    const center = size / 2;
-                    const gradient = ctx.createRadialGradient(center, center, 42, center, center, center);
-
-                    gradient.addColorStop(0, 'rgba(255, 250, 202, 0.9)');
-                    gradient.addColorStop(0.24, 'rgba(255, 184, 61, 0.45)');
-                    gradient.addColorStop(0.58, 'rgba(255, 102, 20, 0.18)');
-                    gradient.addColorStop(1, 'rgba(255, 102, 20, 0)');
-                    ctx.fillStyle = gradient;
-                    ctx.fillRect(0, 0, size, size);
-
-                    const rand = seededRandom(993);
-                    ctx.save();
-                    ctx.translate(center, center);
-                    for (let i = 0; i < 56; i++) {
-                        const angle = (Math.PI * 2 * i) / 56 + rand() * 0.09;
-                        const length = 120 + rand() * 126;
-                        const width = 8 + rand() * 22;
-                        ctx.rotate(angle);
-                        const rayGradient = ctx.createLinearGradient(70, 0, length, 0);
-                        rayGradient.addColorStop(0, 'rgba(255, 226, 111, 0.22)');
-                        rayGradient.addColorStop(1, 'rgba(255, 111, 21, 0)');
-                        ctx.fillStyle = rayGradient;
-                        ctx.beginPath();
-                        ctx.moveTo(62, -width * 0.35);
-                        ctx.quadraticCurveTo(length * 0.72, -width, length, 0);
-                        ctx.quadraticCurveTo(length * 0.72, width, 62, width * 0.35);
-                        ctx.closePath();
-                        ctx.fill();
-                        ctx.rotate(-angle);
-                    }
-                    ctx.restore();
-
-                    const texture = new THREE.CanvasTexture(canvas);
-                    return setTextureQuality(texture);
-                }
-
-                // Earth
-                const earthGeo = new THREE.SphereGeometry(1.5, 128, 128); // Segmen lebih tinggi agar sangat halus
-                const earthTex = setTextureQuality(textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'));
-                const earthMat = new THREE.MeshStandardMaterial({
-                    map: earthTex, 
-                    bumpMap: earthTex,
-                    bumpScale: 0.05,
-                    roughness: 0.8,
-                    metalness: 0.02,
-                    color: 0xffffff 
-                });
-                const earth = new THREE.Mesh(earthGeo, earthMat);
-
-                // Subtle atmospheric rim keeps the textured Earth dimensional without competing with the hero copy.
-                const atmosphere = new THREE.Mesh(
-                    new THREE.SphereGeometry(1.56, 96, 96),
-                    new THREE.ShaderMaterial({
-                        uniforms: { glowColor: { value: new THREE.Color(0x5ecbff) } },
-                        vertexShader: `varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-                        fragmentShader: `uniform vec3 glowColor; varying vec3 vNormal; void main() { float rim = pow(1.0 - max(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0), 2.6); gl_FragColor = vec4(glowColor, rim * 0.18); }`,
-                        blending: THREE.AdditiveBlending,
-                        side: THREE.BackSide,
-                        transparent: true,
-                        depthWrite: false
-                    })
-                );
-                
-                // Earth Pivot (for Orbit)
-                solarEarthPivot = new THREE.Group();
-                solarEarthPivot.add(earth);
-                solarEarthPivot.add(atmosphere);
-                earth.position.x = 20; 
-                atmosphere.position.x = 20;
-                solarEarthMesh = earth;
-                earthSystemGroup.add(solarEarthPivot);
-
-                // Earth Orbit Ring (Visual consistency)
-                const earthOrbitGeo = new THREE.RingGeometry(19.92, 20.08, 128);
-                const earthOrbitMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.05 });
-                const earthOrbit = new THREE.Mesh(earthOrbitGeo, earthOrbitMat);
-                earthOrbit.rotation.x = Math.PI / 2;
-                orbitGroup.add(earthOrbit);
-
-                // Moon (for Dark Mode)
-                const moonGeo = new THREE.SphereGeometry(0.35, 64, 64);
-                const moonTex = setTextureQuality(textureLoader.load(`${planetTextureBase}moon_1024.jpg`));
-                const moonMat = new THREE.MeshPhongMaterial({ 
-                    map: moonTex,
-                    bumpMap: moonTex,
-                    bumpScale: 0.02,
-                    shininess: 10 
-                });
-                const moon = new THREE.Mesh(moonGeo, moonMat);
-                earth.add(moon); // Moon orbits Earth
-                
-                // Sun (The Center)
-                const sunSurfaceTexture = createSunTexture();
-                const sunGeo = new THREE.SphereGeometry(6, 96, 96);
-                const sunMat = new THREE.MeshPhongMaterial({
-                    map: sunSurfaceTexture,
-                    bumpMap: sunSurfaceTexture,
-                    bumpScale: 0.11,
-                    color: 0xffffff,
-                    emissive: 0xff6a00,
-                    emissiveMap: sunSurfaceTexture,
-                    emissiveIntensity: 1.25,
-                    shininess: 2,
-                    specular: 0x220800
-                });
-                const sun = new THREE.Mesh(sunGeo, sunMat);
-                sunGroup.add(sun);
-
-                const sunCoronaMat = new THREE.SpriteMaterial({
-                    map: createSunCoronaTexture(),
-                    color: 0xffb13b,
-                    transparent: true,
-                    opacity: 0.5,
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false
-                });
-                const sunCorona = new THREE.Sprite(sunCoronaMat);
-                sunCorona.scale.set(19, 19, 1);
-                sunGroup.add(sunCorona);
-
-                textureLoader.load(`${planetTextureBase}sun.jpg`, (texture) => {
-                    texture.wrapS = THREE.RepeatWrapping;
-                    texture.wrapT = THREE.RepeatWrapping;
-                    setTextureQuality(texture);
-                    sunMat.map = texture;
-                    sunMat.bumpMap = texture;
-                    sunMat.emissiveMap = texture;
-                    sunMat.needsUpdate = true;
-                }, undefined, () => {
-                    console.warn('Sun texture failed to load, using generated plasma texture.');
-                });
-
-                // Helper function to create planets with accurate textures
-                const createPlanet = (size, textureKey, textureUrl, dist, speed, options = {}) => {
-                    const geo = new THREE.SphereGeometry(size, 64, 64); // Tingkatkan segmen untuk semua planet
-                    const fallbackTexture = createPlanetTexture(textureKey);
-                    const bumpScale = options.bumpScale ?? size * 0.04;
-                    const mat = new THREE.MeshStandardMaterial({
-                        map: fallbackTexture,
-                        bumpMap: fallbackTexture,
-                        bumpScale,
-                        color: 0xffffff,
-                        roughness: options.roughness ?? 0.8,
-                        metalness: 0.02
-                    });
-                    const mesh = new THREE.Mesh(geo, mat);
-                    
-                    textureLoader.load(textureUrl, (tex) => {
-                        setTextureQuality(tex);
-                        mat.map = tex;
-                        mat.bumpMap = tex; // Gunakan tekstur sebagai bumpMap untuk efek "hidup"
-                        mat.bumpScale = options.loadedBumpScale ?? bumpScale;
-                        mat.color.set(0xffffff); // Ubah ke putih agar warna asli tekstur keluar 100%
-                        mat.needsUpdate = true;
-                    }, undefined, () => {
-                        console.warn(`Planet texture failed to load, using generated texture: ${textureUrl}`);
-                    });
-
-                    // Orbit ring visualizer
-                    const orbitGeo = new THREE.RingGeometry(dist - 0.08, dist + 0.08, 128);
-                    const orbitMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.05 });
-                    const orbit = new THREE.Mesh(orbitGeo, orbitMat);
-                    orbit.rotation.x = Math.PI / 2;
-                    orbitGroup.add(orbit);
-                    
-                    if (options.hasRings) {
-                        const ringGeo = new THREE.RingGeometry(size * 1.4, size * 2.2, 64);
-                        const ringMat = new THREE.MeshPhongMaterial({
-                            map: createSaturnRingTexture(),
-                            color: 0xffffff,
-                            side: THREE.DoubleSide,
-                            transparent: true,
-                            opacity: 0.55,
-                            shininess: 6,
-                            specular: 0x111111
-                        });
-                        const ring = new THREE.Mesh(ringGeo, ringMat);
-                        ring.rotation.x = Math.PI / 2.2;
-                        mesh.add(ring);
-                    }
-                    
-                    return { mesh, dist, speed };
-                };
-
-                const planets = [
-                    createPlanet(0.4, 'mercury', `${planetTextureBase}mercury.jpg`, 10, 0.008, { bumpScale: 0.026, shininess: 8 }),
-                    createPlanet(0.8, 'venus', `${planetTextureBase}venus.jpg`, 16, 0.005, { bumpScale: 0.024, shininess: 10 }),
-                    createPlanet(0.9, 'mars', `${planetTextureBase}mars_1k_color.jpg`, 28, 0.003, { bumpScale: 0.04, shininess: 9 }),
-                    createPlanet(2.5, 'jupiter', `${planetTextureBase}jupiter.jpg`, 42, 0.001, { bumpScale: 0.035, shininess: 5, specular: 0x0b0b0b }),
-                    createPlanet(2.0, 'saturn', `${planetTextureBase}saturn.jpg`, 56, 0.0008, { bumpScale: 0.03, shininess: 6, specular: 0x0b0b0b, hasRings: true }),
-                    createPlanet(1.2, 'uranus', `${planetTextureBase}uranus.jpg`, 72, 0.0006, { bumpScale: 0.018, shininess: 12 }),
-                    createPlanet(1.1, 'neptune', `${planetTextureBase}neptune.jpg`, 86, 0.0004, { bumpScale: 0.022, shininess: 14 })
-                ];
-
-                planets.forEach(p => {
-                    otherPlanetsGroup.add(p.mesh);
-                });
-
-                // Sun Glow Light
-                const sunPointLight = new THREE.PointLight(0xffdd44, 100, 300);
-                sunPointLight.position.set(0, 0, 0);
-                sunGroup.add(sunPointLight);
-
-                // Lighting
-                const ambientLight = new THREE.AmbientLight(0xffffff, 0.4); 
-                scene.add(ambientLight);
-                
-                const mainLight = new THREE.DirectionalLight(0xffffff, 2.0); // Turunkan agar tidak overexposed
-                mainLight.position.set(20, 10, 20);
-                scene.add(mainLight);
-
-                focusedPlanetMesh = solarEarthMesh; // Mulai dengan Bumi
-
-                let activeThemeTween = null;
-                let scrollRotation = { value: 0 }; // Proxy untuk rotasi berdasarkan scroll
-                const clock = new THREE.Clock();
-
-                // GSAP ScrollTrigger untuk rotasi sistem tata surya secara global
-                gsap.to(scrollRotation, {
-                    scrollTrigger: {
-                        trigger: "body",
-                        start: "top top",
-                        end: "bottom bottom",
-                        scrub: 1.5
-                    },
-                    value: Math.PI * 2 // Berputar 360 derajat sepanjang halaman
-                });
-
-                // Simplified Theme Transition: Let the animate loop handle the smooth lerp
-                window.transition3DTheme = (theme) => {
-                    const opacity = theme === 'light' ? 0.15 : 0.6;
-                    gsap.to(container, { 
-                        opacity: opacity, 
-                        duration: 1.5,
-                        ease: "power2.inOut"
-                    });
-                };
-
-                // Pre-define vectors to avoid object creation in loop and fix initial "jump"
-                const finalCameraPos = new THREE.Vector3();
-                const finalLookAt = new THREE.Vector3();
-
-                const animate = () => {
-                    requestAnimationFrame(animate);
-                    const time = Date.now() * 0.0005;
-
-                    earth.rotation.y += 0.005;
-                    sun.rotation.y += 0.001;
-                    if (sunMat.map) sunMat.map.offset.x += 0.00008;
-                    sunCoronaMat.rotation += 0.0012;
-                    sunCoronaMat.opacity = 0.46 + Math.sin(time * 4) * 0.06;
-                    solarEarthPivot.rotation.y += 0.002;
-                    
-                    // Rotasi global tata surya berdasarkan scroll
-                    solarSystemGroup.rotation.y = scrollRotation.value;
-                    
-                    planets.forEach(p => {
-                        p.mesh.position.x = Math.cos(time * p.speed * 100) * p.dist;
-                        p.mesh.position.z = Math.sin(time * p.speed * 100) * p.dist;
-                        p.mesh.rotation.y += 0.01;
-                    });
-                    
-                    moon.position.x = Math.cos(time * 2) * 3;
-                    moon.position.z = Math.sin(time * 2) * 3;
-                    moon.rotation.y += 0.01;
-
-                    // Scroll Zoom Logic (only if not transitioning)
-                    const currentTheme = document.body.getAttribute('data-theme');
-
-                    if (currentTheme === 'dark') {
-                        // Focus on Planet
-                        focusedPlanetMesh.getWorldPosition(finalLookAt);
-                        const sizeFactor = focusedPlanetMesh.geometry.parameters.radius;
-                        const cameraOffset = new THREE.Vector3(sizeFactor * 2.5, sizeFactor * 0.8, sizeFactor * 4.5);
-                        finalCameraPos.copy(finalLookAt).add(cameraOffset);
-                    } else {
-                        // Overview Solar System with Zoom-in effect towards Sun
-                        const scrollProgress = Math.min(scrollRotation.value / (Math.PI * 2), 1);
-                        const startPos = new THREE.Vector3(0, 90, 190); // Didekatkan sedikit
-                        const endPos = new THREE.Vector3(0, 20, 55);    // Mendekat ke matahari tapi tetap proporsional
-                        
-                        finalCameraPos.lerpVectors(startPos, endPos, scrollProgress);
-                        finalLookAt.set(0, 0, 0);
-                    }
-
-                    // Constantly lerp towards the state-based target for maximum smoothness
-                    camera.position.lerp(finalCameraPos, 0.04);
-                    cameraTarget.lerp(finalLookAt, 0.05);
-
-                    camera.lookAt(cameraTarget);
-                    renderer.render(scene, camera);
-                };
-
-                // Set Initial State based on theme
-                if (document.body.getAttribute('data-theme') === 'dark') {
-                    const ePos = getSolarEarthWorldPosition();
-                    camera.position.set(ePos.x + 5, ePos.y + 1, ePos.z + 10);
-                    cameraTarget.copy(ePos);
-                } else {
-                    // Samakan dengan startPos di loop (0, 100, 220) agar tidak melompat
-                    camera.position.set(0, 90, 190);
-                    cameraTarget.set(0, 0, 0);
-                }
-                
-                animate();
-                
-                // Exposed Global Function for Planet Switching
-                window.update3DPlanetFocus = (planetName) => {
-                    // We track the focused planet even in light mode so transition back is seamless
-
-                    switch(planetName) {
-                        case 'earth': focusedPlanetMesh = solarEarthMesh; break;
-                        case 'moon': focusedPlanetMesh = moon; break;
-                        case 'mars': focusedPlanetMesh = planets[2].mesh; break;
-                        case 'jupiter': focusedPlanetMesh = planets[3].mesh; break;
-                        case 'saturn': focusedPlanetMesh = planets[4].mesh; break;
-                        case 'neptune': focusedPlanetMesh = planets[6].mesh; break;
-                    }
-
-                    // Fade effect saat ganti planet
-                    if (document.body.getAttribute('data-theme') === 'dark') { // Hanya terapkan blur di dark mode
-                        gsap.fromTo(container, { filter: "blur(10px)", opacity: 0.3 }, { filter: "blur(0px)", opacity: 0.6, duration: 1.5 });
-                    }
-                };
-
-                // Resize Handler
-                window.addEventListener('resize', () => {
-                    camera.aspect = container.clientWidth / container.clientHeight;
-                    camera.updateProjectionMatrix();
-                    renderer.setSize(container.clientWidth, container.clientHeight);
-                });
-            };
-            initEarth3D();
-
-            // Device Detection
-            const isMobile = window.innerWidth < 768;
-            const cursorGlow = document.getElementById('cursor-glow');
-            
-            const handlePointerMove = (e) => {
-                // Full Animation: Hanya jalankan glow dan parallax grid di Desktop
-                if (isMobile) return; 
-
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-                gsap.to(cursorGlow, {
-                    x: clientX - 200,
-                    y: clientY - 200,
-                    duration: 0.8,
-                    opacity: 1,
-                    ease: "power2.out",
-                    force3D: true
-                });
-
-                const xPos = (clientX / window.innerWidth - 0.5) * 20;
-                const yPos = (clientY / window.innerHeight - 0.5) * 20;
-                
-                gsap.to(".hero-text", { x: xPos, y: yPos, duration: 2, ease: "power2.out", force3D: true });
-                gsap.to(".hero-grid", { x: -xPos * 2, y: -yPos * 2, duration: 2, ease: "power2.out", force3D: true });
-            };
-
-            window.addEventListener('mousemove', handlePointerMove);
-            window.addEventListener('touchmove', handlePointerMove, { passive: true });
-
-            // Service Card 3D Tilt Interaction
-            document.querySelectorAll('.interactive-card').forEach(card => {
-                // Jangan pasang listener berat jika di mobile
-                if (isMobile) return;
-
-                const handleTilt = (e) => {
-                    if (isMobile) {
-                        // HP version: Hanya scale up tanpa kemiringan 3D yang berat
-                        gsap.to(card, { scale: 1.05, duration: 0.3 });
-                        return;
-                    }
-
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = (y - centerY) / centerY * 10; // Max 10 degrees
-                    const rotateY = (x - centerX) / centerX * -10; // Max -10 degrees
-
-                    gsap.to(card, {
-                        rotationX: rotateX,
-                        rotationY: rotateY,
-                        scale: 1.03,
-                        duration: 0.4,
-                        ease: "power2.out",
-                        force3D: true
-                    });
-                };
-
-                const resetTilt = () => {
-                    gsap.to(card, { rotationX: 0, rotationY: 0, scale: 1, duration: 0.8, ease: "elastic.out(1, 0.3)" });
-                };
-
-                card.addEventListener('mousemove', handleTilt);
-                card.addEventListener('touchstart', handleTilt, { passive: true });
-                card.addEventListener('mouseleave', resetTilt);
-                card.addEventListener('touchend', resetTilt);
+        // Language Toggle (ID / EN)
+        const i18n = {
+            id: {
+                nav_about: 'Tentang', nav_process: 'Alur Kerja', nav_services: 'Layanan',
+                nav_portfolio: 'Portofolio', nav_pricing: 'Paket', nav_faq: 'FAQ', nav_consult: 'Konsultasi',
+                hero_headline: 'Website, Desain &amp; Konten<br>Untuk Meningkatkan Kepercayaan Klien.',
+                hero_sub: 'Kami bantu UMKM, bisnis, dan personal brand tampil <strong class="text-white">lebih meyakinkan secara digital</strong> — dari konsep rapi sampai siap closing klien.',
+                hero_cta: 'Mulai Kerja Sama Sekarang',
+                hero_micro: 'Konsultasi gratis • Tanpa ribet • Respon cepat via WhatsApp',
+                about_kicker: 'dCreative Lab', about_title: 'Apa itu dCreative Lab?',
+                about_desc: 'dCreative Lab adalah partner kreatif untuk UMKM, personal brand, dan bisnis yang ingin tampil lebih profesional tanpa harus merekrut tim in-house yang mahal. Fokus kami sederhana: hasil rapi, komunikasi enak, dan arah kerja yang membantu bisnismu tumbuh.',
+                process_kicker: 'Alur Kerja',
+                process_title: '5 Tahap Kerja Sama<br>yang Jelas &amp; Terarah',
+                services_title: 'Layanan Lengkap Yang Kamu Dapatkan',
+                services_badge: 'HARGA TRANSPARAN • PROSES CEPAT • HASIL RAPI'
+            },
+            en: {
+                nav_about: 'About', nav_process: 'Process', nav_services: 'Services',
+                nav_portfolio: 'Portfolio', nav_pricing: 'Packages', nav_faq: 'FAQ', nav_consult: 'Consult',
+                hero_headline: 'Websites, Design &amp; Content<br>Built to Win Client Trust.',
+                hero_sub: 'We help MSMEs, businesses, and personal brands look <strong class="text-white">credible and ready to convert</strong> — from sharp concepts to final launch.',
+                hero_cta: 'Start Working Together',
+                hero_micro: 'Free consultation • Simple workflow • Fast WhatsApp reply',
+                about_kicker: 'dCreative Lab', about_title: 'What is dCreative Lab?',
+                about_desc: 'dCreative Lab is a creative partner for MSMEs, personal brands, and businesses that want to look professional without hiring an expensive in-house team. Our focus is simple: clean work, clear communication, and real growth.',
+                process_kicker: 'Workflow',
+                process_title: '5 Clear Steps to<br>Start Working Together',
+                services_title: 'Full Creative Services You Get',
+                services_badge: 'TRANSPARENT PRICING • FAST PROCESS • POLISHED WORK'
+            }
+        };
+
+        const langBtn = document.getElementById('lang-toggle');
+        let currentLang = 'id';
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'id' ? 'en' : 'id';
+            langBtn.textContent = currentLang.toUpperCase();
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.dataset.i18n;
+                if (i18n[currentLang][k]) el.textContent = i18n[currentLang][k];
             });
-
-            // Why Us Icons Hover Animation
-            document.querySelectorAll('#why-us .reveal-item').forEach(item => {
-                const icon = item.querySelector('i');
-                const text = item.querySelector('p');
-                
-                if (isMobile) return; // Skip animasi hover di mobile
-                
-                const playIconAnim = () => {
-                    gsap.to(icon, { y: -15, scale: 1.3, rotation: 12, duration: 0.4, ease: "back.out(1.7)" });
-                    gsap.to(text, { y: -5, color: "#ffffff", duration: 0.4 });
-                };
-                
-                const stopIconAnim = () => {
-                    gsap.to(icon, { y: 0, scale: 1, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.3)" });
-                    gsap.to(text, { y: 0, color: "", duration: 0.6 });
-                };
-
-                item.addEventListener('mouseenter', playIconAnim);
-                item.addEventListener('touchstart', playIconAnim, { passive: true });
-                item.addEventListener('mouseleave', stopIconAnim);
-                item.addEventListener('touchend', stopIconAnim);
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const k = el.dataset.i18nHtml;
+                if (i18n[currentLang][k]) el.innerHTML = i18n[currentLang][k];
             });
+        });
 
-            // Rocket Fly Animation in Contact Section
-            const contactSection = document.querySelector('#contact .container');
-            const launchRocket = () => {
-                const rocket = document.querySelector('.rocket-emoji');
-                if (!rocket || gsap.isTweening(rocket)) return;
-
-                const tl = gsap.timeline();
-                const isMobile = window.innerWidth < 768;
-
-                // Aktifkan visual api
-                rocket.classList.add('rocket-launching');
-
-                // Animasi Orbit 3D (Membelakangi Kotak)
-                tl.to(rocket, {
-                    scale: 2, y: -30, duration: 0.4, ease: "power2.out", force3D: true
-                })
-                .to(rocket, {
-                    x: isMobile ? 200 : 400, y: -120, rotation: 30, scale: 0.3, opacity: 0, duration: 0.7, ease: "power2.in", force3D: true,
-                    onStart: () => gsap.set(rocket, { zIndex: -1 }) // Masuk ke belakang layer background
-                })
-                .to(rocket, {
-                    x: isMobile ? -200 : -400, duration: 0.4, ease: "none", force3D: true
-                })
-                .to(rocket, {
-                    x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.7)", force3D: true,
-                    onStart: () => gsap.set(rocket, { zIndex: 20 }), // Muncul kembali di depan konten
-                    onComplete: () => {
-                        rocket.classList.remove('rocket-launching');
+        // Scroll Reveal Observer
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
                     }
                 });
-            };
-
-            contactSection.addEventListener('mouseenter', launchRocket);
-            contactSection.addEventListener('touchstart', launchRocket, { passive: true });
-
-            // Scroll Progress Bar Logic
-            window.addEventListener('scroll', () => {
-                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const scrolled = (winScroll / height) * 100;
-                document.getElementById("scroll-progress").style.width = scrolled + "%";
-            });
-
-            // Magnetic Buttons Interaction
-            document.querySelectorAll('.magnetic-button').forEach(btn => {
-                const handleMagnetic = (e) => {
-                    if (isMobile) return; // Matikan efek magnetik di HP karena jari menutupi tombol
-
-                    const rect = btn.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    gsap.to(btn, { x: x * 0.6, y: y * 0.6, duration: 0.4, ease: "power2.out", force3D: true });
-                };
-
-                const resetMagnetic = () => {
-                    gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)", force3D: true });
-                };
-
-                btn.addEventListener('mousemove', handleMagnetic);
-                btn.addEventListener('touchstart', handleMagnetic, { passive: true });
-                btn.addEventListener('mouseleave', resetMagnetic);
-                btn.addEventListener('touchend', resetMagnetic);
-            });
-
-            // Navbar Change on Scroll
-            ScrollTrigger.create({
-                start: "top -100", // Adjust trigger point
-                onEnter: () => document.getElementById('main-nav').classList.add('scrolled'),
-                onLeaveBack: () => document.getElementById('main-nav').classList.remove('scrolled')
-            });
-
-            // Reveal Elements on Scroll
-            gsap.utils.toArray(".reveal-item").forEach(item => {
-                gsap.from(item, {
-                    scrollTrigger: {
-                        trigger: item,
-                        start: "top 90%",
-                    },
-                    opacity: 0,
-                    y: 30,
-                    duration: 1,
-                    ease: "power2.out"
-                });
-            });
-
-            // Cosmic Journey Background Switcher
-            gsap.utils.toArray("section[data-planet]").forEach(section => {
-                const planet = section.getAttribute('data-planet');
-                
-                ScrollTrigger.create({
-                    trigger: section,
-                    start: "top 80%",
-                    end: "bottom center",
-                    onEnter: () => {
-                        if (window.update3DPlanetFocus) window.update3DPlanetFocus(planet);
-                    },
-                    onEnterBack: () => {
-                        if (window.update3DPlanetFocus) window.update3DPlanetFocus(planet);
-                    },
-                });
-            });
-
-            // New: Text Parallax Animation
-            gsap.utils.toArray(".parallax-text").forEach(text => {
-                gsap.to(text, {
-                    scrollTrigger: {
-                        trigger: text,
-                        start: "top bottom",
-                        end: "bottom top",
-                        scrub: true
-                    },
-                    y: -50,
-                    ease: "none"
-                });
-            });
+            }, { threshold: 0.12 });
+            revealEls.forEach(el => io.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('is-visible'));
         }
     </script>
+</body>
 </html>
