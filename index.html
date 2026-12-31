@@ -92,6 +92,7 @@
                             </div>
                             <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Preview layanan dCreative Lab">
                                 <button type="button" class="showcase-tab active" data-tab="web" role="tab" aria-selected="true">Web</button>
+                                <button type="button" class="showcase-tab" data-tab="erp" role="tab" aria-selected="false">ERP</button>
                                 <button type="button" class="showcase-tab" data-tab="design" role="tab" aria-selected="false">Desain</button>
                                 <button type="button" class="showcase-tab" data-tab="video" role="tab" aria-selected="false">Video &amp; Konten</button>
                             </div>
@@ -119,7 +120,7 @@
 
                             <div class="relative z-10 w-full sm:w-[270px] shrink-0">
                                 <a id="showcase-link" href="https://kopi-kita-indol.vercel.app/" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-blue-400/40 shadow-2xl group relative bg-black/50">
-                                    <img id="showcase-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" alt="Preview hasil kerja dCreative Lab" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <img id="showcase-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" alt="Preview Website Kopi Kita" class="w-full aspect-[16/10] sm:aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-between p-3">
                                         <div>
                                             <p id="showcase-img-tag" class="text-[10px] font-bold uppercase tracking-widest text-blue-300">Live Website</p>
@@ -634,6 +635,33 @@
                             </div>
                         </div>
                     </a>
+
+                    <!-- Case Study 3: Dantha Odoo ERP -->
+                    <a href="https://dantha-odoo-erp.vercel.app" target="_blank" rel="noopener noreferrer" class="case-study-card reveal">
+                        <img src="./erp-odoo-preview.png" alt="Preview dashboard Dantha Odoo ERP" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-45">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#040a1a] via-[#0d1d47]/88 to-blue-900/45"></div>
+                        <div class="relative z-10 p-5 sm:p-10 flex flex-col justify-between min-h-[245px] sm:min-h-[290px]">
+                            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-blue-200/85">
+                                <span>dCreative Lab</span>
+                                <span>ERP / Operasional</span>
+                            </div>
+                            <div class="my-5 sm:my-6">
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-1.5">Case Study 03</p>
+                                <h3 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                                    DANTHA ERP<br><span class="text-blue-300 font-semibold text-xl sm:text-3xl">ODOO COMMUNITY EDITION</span>
+                                </h3>
+                            </div>
+                            <div class="flex items-end justify-between gap-3 border-t border-white/15 pt-3.5">
+                                <div class="text-[10px] sm:text-[11px] text-slate-300">
+                                    <span class="uppercase tracking-wider text-blue-200 font-bold">2026</span> &nbsp;•&nbsp; Sistem ERP Operasional
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shrink-0">
+                                    <span>Lihat Proyek</span>
+                                    <span class="case-arrow-btn"><i class="fas fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -944,6 +972,16 @@
                 imgTitle: 'Kopi Kita',
                 link: 'https://kopi-kita-indol.vercel.app/'
             },
+            erp: {
+                badge: '<i class="fas fa-boxes-stacked" aria-hidden="true"></i> ERP &amp; Operasional',
+                title: 'OPERASIONAL BISNIS LEBIH RAPI',
+                desc: 'ERP berbasis Odoo Community Edition untuk membantu tim mengelola stok, pembelian, penjualan, dan alur kerja operasional dalam satu sistem.',
+                metrics: ['Stok & Gudang', 'PO / SO', 'Alur Terintegrasi'],
+                img: './erp-odoo-preview.png',
+                imgTag: 'ERP / Odoo',
+                imgTitle: 'Dantha Odoo ERP',
+                link: 'https://dantha-odoo-erp.vercel.app'
+            },
             design: {
                 badge: '<i class="fas fa-palette" aria-hidden="true"></i> Branding &amp; Visual',
                 title: 'TAMPIL LEBIH KREDIBEL',
@@ -983,6 +1021,7 @@
                 document.getElementById('showcase-title').innerHTML = data.title;
                 document.getElementById('showcase-desc').textContent = data.desc;
                 document.getElementById('showcase-img').src = data.img;
+                document.getElementById('showcase-img').alt = `Preview ${data.imgTitle}`;
                 document.getElementById('showcase-img-tag').textContent = data.imgTag;
                 document.getElementById('showcase-img-title').textContent = data.imgTitle;
                 document.getElementById('showcase-link').href = data.link;
